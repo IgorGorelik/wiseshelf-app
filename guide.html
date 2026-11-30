@@ -30,7 +30,7 @@
 <h3>iPhone, iPad and Mac</h3>
 <ul>
 <li><strong>iPhone:</strong> two tabs at the bottom, Library and Catalog. The catalogue's views (Authors, Series, Books, Genres) are switched above the list.</li>
-<li><strong>iPad:</strong> a sidebar on the left, as on the Mac: Library, and under the folder's name Authors, Series, All Books, Genres, New Books and Want to Read. The button at the top of the sidebar hides it and brings it back. An open book takes the whole screen; the sidebar returns after it.</li>
+<li><strong>iPad:</strong> a sidebar on the left, as on the Mac: Library, and under the folder's name Authors, Series, All Books, Genres, New Books and Want to Read. The button at the top of the sidebar hides it and brings it back. An open book takes the whole screen: no sidebar and no sidebar button while reading, and a swipe from the left edge does not bring it (that is the brightness gesture). The sidebar returns after the book.</li>
 <li><strong>Mac:</strong> Wiseshelf Catalog, the companion for your books folder (section 10).</li>
 </ul>
 <div class="shots"><figure class="shot pad"><img src="img/en/pad-15-guest-authors.jpg" alt="iPad: the sidebar and the catalogue&#x27;s authors" loading="lazy"><figcaption>iPad: the sidebar and the catalogue's authors</figcaption></figure></div>
@@ -54,13 +54,14 @@
 <div class="shots"><figure class="shot phone"><img src="img/en/phone-03-settings.jpg" alt="Reading settings over the page" loading="lazy"><figcaption>Reading settings over the page</figcaption></figure></div>
 <p>The sheet opens at half height and the book shows through it; drag it up to see everything and the text preview.</p>
 <ul>
-<li><strong>Presets:</strong> saved sets of theme, font and layout, shared by all your devices.</li>
-<li><strong>Themes:</strong> light, sepia, grey, dark, black, and your own.</li>
+<li><strong>Themes:</strong> a theme is the whole look: a light and a dark side, the typeface, the font size and the layout. Built in: Light ↔ Dark, Sepia ↔ Dark Sepia, Grey ↔ Black, Lilac ↔ Plum, Lavender ↔ Violet Night, and your own.</li>
 <ul>
-<li>"New Theme" copies the current one. Your theme has a name, colours, a font and what lies under the text: a paper texture (Paper, Linen, Canvas) or your own picture, and its strength.</li>
-<li>The picture stays on this device only.</li>
+<li>Font and layout are set inside the theme, each theme its own: "Font and Layout of '…'" opens the theme's page with a text sample, its Font (size, weight, typeface) and Layout (spacing, margins, indents, alignment, hyphenation). Another theme brings its own. "One Font Size for All Themes" keeps the size to the device instead; it then sits under Pages.</li>
+<li>"New Theme" copies the current one. The page of your own theme also sets its name and both sides: colours and what lies under the text (a paper texture — Paper, Aged Paper, Rice Paper, Linen, Canvas — or your own picture, and its strength). Shade sets the paper's colour at once — white, sepia, lilac, lavender or grey (dark ones on the dark side) — and the texture or picture takes that shade.</li>
+<li>Long-press a theme's circle: Reset Font and Layout (the colours stay) and, for your own theme, Delete Theme, which asks first and removes it on all your devices. The same is at the bottom of the theme's page.</li>
+<li>Your themes, with their pictures and your own fonts, reach all your devices, iPhones and iPads alike. Presets of earlier versions became themes.</li>
 </ul>
-<li><strong>Automatic dark theme:</strong> with the system or by ambient light. The light mode judges darkness by the brightness that auto-brightness picks; the "Dark Below" threshold is adjustable and the current reading is shown next to it.</li>
+<li><strong>Automatic dark theme:</strong> switches to the theme's dark side with the system, by ambient light, or always. The light mode judges darkness by the brightness that auto-brightness picks; the "Dark Below" threshold is adjustable and the current reading is shown next to it.</li>
 <li><strong>Font:</strong> size, weight, typeface. In the typeface list you can add your own font files (.ttf, .otf, .ttc). They stay on this device.</li>
 <li><strong>Layout:</strong> scroll or pages, page turn style (slide, curl, none), line spacing, margins, paragraph indent and spacing, word and letter spacing, justification, hyphenation.</li>
 <li><strong>Original formatting:</strong> keep the publisher's layout.</li>
@@ -94,14 +95,14 @@
 <li><strong>Word card:</strong> select a word → "Word Card". It shows the sentence, the system dictionary, translation and the Wikipedia article.</li>
 <li><strong>Word list:</strong> Library → "…" → "Words". Every word you opened a card or "Explain" for goes there.</li>
 <li><strong>Review:</strong> cards at intervals of 1, 3, 7, 16, 35 and 90 days. A right answer moves the word further; "Again" returns it to the start.</li>
-<li><strong>Hints above words:</strong> "AI…" → "Word Hints". Turned on separately for books in English, Hebrew and Russian; you choose how many and in which language. They work with Claude only and count towards your limit.</li>
+<li><strong>Hints above words:</strong> Settings → "AI" → "Word Hints". Turned on separately for books in English, Hebrew and Russian; you choose how many and in which language. They work with Claude only and count towards your limit.</li>
 </ul>
 <h2 id="en7">7. AI help</h2>
 <p>All AI features see only the pages you have already read, so they never reveal the plot.</p>
 <ul>
-<li><strong>Where answers come from:</strong> "AI…" → "This Device" (Apple Intelligence: free and offline, but weak in Russian and Hebrew) or "Claude" (your own Anthropic API key: fast and precise, paid).</li>
-<li><strong>Claude:</strong> the key is entered in "AI…" or in Wiseshelf Catalog on the Mac and kept in the Keychain. Before the first request the app asks for consent to send book text to Anthropic. The monthly spending limit is set there too (5 USD by default); spending by month is shown below it.</li>
-<li><strong>Warnings:</strong> a banner in the book and a line in "AI…" when 50, 75 and 90% of the monthly limit are spent, when the limit is reached, and when Anthropic stops accepting the key.</li>
+<li><strong>Where answers come from:</strong> Settings → "AI" → "This Device" (Apple Intelligence: free and offline, but weak in Russian and Hebrew) or "Claude" (your own Anthropic API key: fast and precise, paid).</li>
+<li><strong>Claude:</strong> the key is entered in Settings → "AI" or in Wiseshelf Catalog on the Mac and kept in the Keychain. Before the first request the app asks for consent to send book text to Anthropic. The monthly spending limit is set there too (5 USD by default); spending by month is shown below it.</li>
+<li><strong>Warnings:</strong> a banner in the book and a line in Settings → "AI" when 50, 75 and 90% of the monthly limit are spent, when the limit is reached, and when Anthropic stops accepting the key.</li>
 <li><strong>The story so far (✦):</strong> a retelling, the current chapter, the characters, and with Claude also "World": places and terms with where they were mentioned. It opens at half height; drag it up for the full view.</li>
 <li><strong>Explain:</strong> select a word or phrase → "Explain".</li>
 <li><strong>Previously in the book:</strong> when you open a book after a break of three days or more, a banner offers a recap. Nothing is generated until you tap it.</li>
@@ -113,12 +114,19 @@
 <li><strong>Statuses:</strong> Reading (started and not finished), Want to Read, Finished.</li>
 <li><strong>Collections:</strong> a book can be in several; made from the book's menu.</li>
 <li><strong>View and sorting:</strong> the button by the list title: all, by status, by collection; by recent, date added, title, author, progress.</li>
-<li><strong>Appearance:</strong> "…" → "Appearance": library style (from Study to Glass), cover size, accent colour, the app's language.</li>
+<li><strong>Appearance:</strong> Settings → "Appearance": library style (from Study to Glass, plus lilac Lavender and dark violet Amethyst, which bring their own accent), cover size, accent colour (gold, burgundy, blue, green, lilac, violet).</li>
 <li><strong>Book menu (touch and hold a cover, on the Continue Reading shelf too):</strong> copy "Author — Title", Share Link, the author and series in the catalogue, mark finished, collections, notebook, remove download, remove from library.</li>
 <li><strong>Reading statistics:</strong> "…" → "Reading Statistics": today, day streak, 30 days, the year, speed, yearly goal, books finished this year.</li>
 </ul>
-<h3>The app's language</h3>
-<p>"…" → "Appearance" → "Language": Same as System (the default), English, Русский or עברית. The new language applies the next time the app starts. On the Mac it is in the Wiseshelf Catalog settings, with a "Restart" button.</p>
+<h3>Settings</h3>
+<p>The gear at the top left of the Library and the Catalogue (on iPad, at the bottom of the sidebar) opens Settings: the app's language, Appearance, Open Book on Launch, the catalogue folder (choose another, rescan), Guest Folders, Library and Space, notifications about New Books and New in Folders, AI and About. The "…" menus keep only what changes the list in front of you: filters, genres and sort in the catalogue, statistics and words in the library.</p>
+<ul>
+<li><strong>Who Is Reading:</strong> someone else can read on your iPad or iPhone without touching yours. Guest, or a profile with a name (Add Reader): each keeps their own reading settings and themes (with their fonts and pictures), places, bookmarks, highlights, statuses, reading time, statistics, library look, the books they added and words, on this device only and without iCloud. The books are shared; your records, iCloud and other devices do not change. While a guest reads, "Reading: …" shows under the title of the Library and the book. Delete only takes your book off a guest's shelf; books a guest added are deleted for good. What you change on other devices while a guest reads waits and arrives when you are back. A profile can be renamed or deleted with its data (swipe or long press); Guest has Erase Guest Data.</li>
+</ul>
+<ul>
+<li><strong>Language:</strong> Same as System (the default), English, Русский or עברית. The new language applies the next time the app starts.</li>
+<li><strong>On the Mac:</strong> Wiseshelf Catalog → Settings, in tabs: General (language, checks, space), Appearance, Guest Folders, New Books and AI.</li>
+</ul>
 <h2 id="en9">9. Catalogue of your books folder</h2>
 <p>The catalogue shows the books of your iCloud Drive folder by author, series and genre, including those not downloaded to the device.</p>
 <div class="shots"><figure class="shot phone"><img src="img/en/phone-08-catalog.jpg" alt="The catalogue on iPhone" loading="lazy"><figcaption>The catalogue on iPhone</figcaption></figure></div>
@@ -127,6 +135,7 @@
 <li><strong>Views:</strong> authors, series, books, genres; favourite authors and series (the star).</li>
 <li><strong>Search</strong> by title, author, series and genre. What starts with your text comes first, then whole-word matches. Matching authors and series are shown above the books; an author is also found by other spellings of the name ("Strugatsky", "Amos Oz").</li>
 <li><strong>Newest / Oldest First:</strong> uses the year a book was first published when it is known; the year is shown next to the book.</li>
+<li><strong>Recently Added:</strong> by the day the book came to the catalogue, so a book you put there a few months ago is easy to find. Books that were there before go by their file's date.</li>
 <li><strong>Book card:</strong> annotation, series, genres; "Read" adds the book to the library; Share Link.</li>
 <li><strong>Downloads:</strong> a mark on downloaded books, the "Downloaded Only" filter, "Remove Download", "Free Up Space".</li>
 </ul>
@@ -146,12 +155,13 @@
 <p>You can add someone else's shared iCloud folder to your catalogue, for example the books of family or friends.</p>
 <ol>
 <li>The folder's owner shares it with you in iCloud Drive.</li>
-<li>In the catalogue: "…" → "Guest Folders…" → add that folder.</li>
+<li>Settings → "Guest Folders" → add that folder.</li>
 <li>Its books appear next to yours with a 👥 badge and the folder's name.</li>
 </ol>
 <ul>
 <li>A book you both have is shown once (yours comes first). Series and authors are gathered from all folders; an author or series shows how many books come from each guest folder.</li>
-<li><strong>Folder filter:</strong> All Folders / My Folder / Guest Folders / one folder.</li>
+<li><strong>Switch above the lists:</strong> All Books / Mine / Guests’. Author and series pages follow it.</li>
+<li><strong>Folder filter</strong> in the menu: All Folders / My Folder / Guest Folders / one folder.</li>
 <li><strong>"Copy to My Folder…"</strong> on a guest book's card: the copy goes to the same path; an existing file is never replaced.</li>
 <li>Wiseshelf never writes anything into a guest folder.</li>
 <li>The list of guest folders travels between your devices, but each device is given access to a folder by itself ("Connect…"). Books of a folder that is not reachable are grey.</li>
@@ -161,10 +171,18 @@
 <ul>
 <li><strong>Share Link</strong> is on the book card in the catalogue, in the book's menu and on the book card in the reader. What goes out is "Title — Author" and a link; it carries no file, no path and not your name.</li>
 <li>With Wiseshelf, the link opens the same book in the other person's folders (their own or a guest folder). Without the app it opens a web page with the title, the author and an App Store button.</li>
+<li><strong>Share Link to This Place</strong> is on the book card in the reader (tap the top row, then Share). It also carries a short quote of the page's beginning (up to 80 characters). The other person's book card shows "Open at the Sent Place"; their own place stays in the Back banner.</li>
+<li><strong>A link to an author or a series:</strong> the Share button on their page and in the long-press menu (right click on the Mac).</li>
 <li><strong>Not in your folders:</strong> a sheet with the cover and annotation from FantLab, "Find in Catalog" and "Remember".</li>
 <li><strong>Want to Read:</strong> remembered books, with cover, author and a label: green "In Your Folders" or orange "Not in Your Folders". When a book turns up in your folder or a guest folder, it moves up and is marked. The list is shared by iPhone, iPad and Mac. The book's menu leads to its author and series in the catalogue.</li>
 </ul>
-<h3>9.5. New books</h3>
+<h3>9.5. New in Folders</h3>
+<p>Books that turn up in your folder or a guest folder are gathered in New in Folders (a row in the catalogue on iPhone, a sidebar item on iPad and Mac): by folder, newest first, for 30 days. The ones you have not seen have a dot, and their number is shown by the row. A notification comes, for example "New in “Dan”: 2" with the titles; it can be turned off in the section's menu.</p>
+<ul>
+<li>Not counted as new: books at the first launch, the books of a guest folder you have just added, moved files, and books you imported on this device yourself.</li>
+<li>Each device keeps its own. iPhone and iPad learn about a guest's new books when they read the guest's catalogue: when the app opens or during a background check; the Mac sooner.</li>
+</ul>
+<h3>9.6. New books</h3>
 <ul>
 <li>New, upcoming and recent books of your authors, from FantLab and Open Library, with cover and annotation.</li>
 <li><strong>Group</strong> (in the sort menu): by status, by author or by genre.</li>
@@ -225,13 +243,13 @@
 <p>Through your iCloud, with no Wiseshelf account:</p>
 <ul>
 <li>reading place, bookmarks, highlights and notes, statuses and collections, reading time;</li>
-<li>reading settings (between devices of the same kind), presets, appearance, favourite authors and series;</li>
+<li>reading settings (between devices of the same kind), themes (between all devices), appearance, favourite authors and series;</li>
 <li>Want to Read, the list of guest folders, hidden new books and author links, the word list, the statistics journal, the yearly goal, AI spending and limit;</li>
 <li>the Claude key, through iCloud Keychain.</li>
 </ul>
-<p>Not synced: font files, theme pictures, access to guest folders (given on each device), the Claude consent (asked on each device).</p>
+<p>Not synced: New in Folders (each device keeps its own), access to guest folders (given on each device), the Claude consent (asked on each device).</p>
 <h2 id="en12">12. Privacy</h2>
-<p>Wiseshelf has no server of its own, no advertising and no tracking. Only these go over the network: author names and book titles (FantLab, Wikipedia, Open Library), a word for its Wikipedia article and, if you chose Claude, the text of the pages you have read, to Anthropic. A book link carries only the title and the author. The app never writes into guest folders. See the privacy policy for details.</p>
+<p>Wiseshelf has no server of its own, no advertising and no tracking. Only these go over the network: author names and book titles (FantLab, Wikipedia, Open Library), a word for its Wikipedia article and, if you chose Claude, the text of the pages you have read, to Anthropic. A book link carries only the marks of the book (title, author, series); a link to a place also a short quote. The app never writes into guest folders. See the privacy policy for details.</p>
 </section>
 <section lang="ru" dir="ltr" data-title="Wiseshelf: руководство">
 <h1>Wiseshelf: руководство</h1>
@@ -248,7 +266,7 @@
 <h3>iPhone, iPad и Mac</h3>
 <ul>
 <li><strong>iPhone:</strong> внизу две вкладки — «Библиотека» и «Каталог». Режимы каталога (Авторы, Серии, Книги, Жанры) — переключателем над списком.</li>
-<li><strong>iPad:</strong> слева боковая панель, как на Mac: «Библиотека», а под именем папки — «Авторы», «Серии», «Все книги», «Жанры», «Новинки» и «Хочу прочитать». Кнопка вверху панели прячет её и возвращает. Открытая книга занимает весь экран, после неё панель возвращается.</li>
+<li><strong>iPad:</strong> слева боковая панель, как на Mac: «Библиотека», а под именем папки — «Авторы», «Серии», «Все книги», «Жанры», «Новинки» и «Хочу прочитать». Кнопка вверху панели прячет её и возвращает. Открытая книга занимает весь экран: панели и её кнопки в книге нет, свайп от левого края её не выдвигает (там жест яркости). После книги панель возвращается.</li>
 <li><strong>Mac:</strong> Wiseshelf Catalog — компаньон для папки с книгами (раздел 10).</li>
 </ul>
 <div class="shots"><figure class="shot pad"><img src="img/ru/pad-15-guest-authors.jpg" alt="iPad: боковая панель и авторы каталога" loading="lazy"><figcaption>iPad: боковая панель и авторы каталога</figcaption></figure></div>
@@ -272,13 +290,14 @@
 <div class="shots"><figure class="shot phone"><img src="img/ru/phone-03-settings.jpg" alt="Настройки чтения поверх страницы" loading="lazy"><figcaption>Настройки чтения поверх страницы</figcaption></figure></div>
 <p>Лист открывается на половину экрана, и книгу видно сквозь него; потяните вверх, чтобы видеть всё и предпросмотр текста.</p>
 <ul>
-<li><strong>Пресеты:</strong> сохранённые наборы «тема + шрифт + вёрстка». Общие для всех ваших устройств.</li>
-<li><strong>Темы:</strong> светлая, сепия, серая, тёмная, чёрная и ваши собственные.</li>
+<li><strong>Темы:</strong> тема — это всё оформление: светлый и тёмный вариант, шрифт, его размер и вёрстка. Встроены пары «Светлая ↔ Тёмная», «Сепия ↔ Тёмная сепия», «Серая ↔ Чёрная», «Сирень ↔ Слива», «Лаванда ↔ Фиолетовая ночь»; есть и ваши собственные.</li>
 <ul>
-<li>«Новая тема» копирует текущую. В своей теме задаются название, цвета, шрифт и то, что под текстом: бумажная текстура («Бумага», «Лён», «Холст») или ваша картинка, плюс её сила.</li>
-<li>Картинка хранится только на этом устройстве.</li>
+<li>Шрифт и вёрстка настраиваются внутри темы, у каждой свои: «Шрифт и вёрстка темы «…»» открывает страницу темы с образцом текста, где есть «Шрифт» (размер, толщина, гарнитура) и «Вёрстка» (интервалы, поля, отступы, выравнивание, переносы). Другая тема приносит своё. Переключатель «Один размер шрифта для всех тем» оставляет размер за устройством — тогда он в разделе «Страницы».</li>
+<li>«Новая тема» копирует текущую. На странице своей темы задаются ещё название и оба варианта: цвета и то, что под текстом (бумажная текстура — «Бумага», «Старая бумага», «Рисовая бумага», «Лён», «Холст» — или ваша картинка, плюс её сила). «Оттенок» сразу ставит бумагу нужного цвета — белую, сепию, сиреневую, лавандовую или серую (у тёмного варианта — тёмные), и текстура или картинка берут этот оттенок.</li>
+<li>Долгое нажатие на кружок темы: «Вернуть шрифт и вёрстку» (цвета остаются) и, у своей темы, «Удалить тему» — с подтверждением, на всех ваших устройствах. То же внизу страницы темы.</li>
+<li>Ваши темы вместе с картинками и своими шрифтами попадают на все ваши устройства — и на iPhone, и на iPad. Пресеты прежних версий стали темами.</li>
 </ul>
-<li><strong>Автоматическая тёмная тема:</strong> вместе с системой или по освещению. Режим «по освещению» судит о темноте по яркости, которую выбирает автояркость; порог «Темно ниже» настраивается, рядом показано текущее значение.</li>
+<li><strong>Автоматическая тёмная тема:</strong> переключает на тёмный вариант темы вместе с системой, по освещению или всегда. Режим «по освещению» судит о темноте по яркости, которую выбирает автояркость; порог «Темно ниже» настраивается, текущее значение показано рядом.</li>
 <li><strong>Шрифт:</strong> размер, насыщенность, гарнитура. В списке гарнитур можно добавить свои файлы шрифтов (.ttf, .otf, .ttc). Они остаются на этом устройстве.</li>
 <li><strong>Вёрстка:</strong> прокрутка или страницы, вид перелистывания (сдвиг, загиб, без анимации), межстрочный интервал, поля, абзацный отступ и интервал, расстояние между словами и буквами, выключка, переносы.</li>
 <li><strong>Оригинальное форматирование:</strong> оставить вёрстку издателя.</li>
@@ -312,14 +331,14 @@
 <li><strong>Карточка слова:</strong> выделите слово → «Карточка слова». В ней предложение, системный словарь, перевод и статья Википедии.</li>
 <li><strong>Список слов:</strong> библиотека → «…» → «Слова». Туда попадает каждое слово, для которого открывали карточку или «Объяснить».</li>
 <li><strong>Повторение:</strong> карточки с интервалами 1, 3, 7, 16, 35 и 90 дней. Верный ответ отодвигает слово дальше, «Ещё раз» возвращает в начало.</li>
-<li><strong>Подсказки над словами:</strong> «AI…» → «Подсказки над словами». Включаются отдельно для книг на английском, иврите и русском; задаётся количество и язык подсказок. Работают только с Claude и расходуют ваш лимит.</li>
+<li><strong>Подсказки над словами:</strong> Настройки → «AI» → «Подсказки над словами». Включаются отдельно для книг на английском, иврите и русском; задаётся количество и язык подсказок. Работают только с Claude и расходуют ваш лимит.</li>
 </ul>
 <h2 id="ru7">7. Помощь AI</h2>
 <p>Все функции AI видят только уже прочитанные страницы, поэтому не раскрывают сюжет.</p>
 <ul>
-<li><strong>Откуда ответы:</strong> «AI…» → «Это устройство» (Apple Intelligence: бесплатно и без сети, но слабо по-русски и на иврите) или «Claude» (ваш ключ API Anthropic: быстро и точно, платно).</li>
-<li><strong>Claude:</strong> ключ вводится в «AI…» или в Wiseshelf Catalog на Mac и хранится в Связке ключей. Перед первым запросом приложение спрашивает согласие на отправку текста книги в Anthropic. Месячный лимит расходов задаётся там же (по умолчанию 5 $), ниже показаны расходы по месяцам.</li>
-<li><strong>Предупреждения:</strong> плашка в книге и строка в «AI…», когда за месяц израсходовано 50, 75 и 90 % лимита, когда лимит исчерпан и когда Anthropic перестал принимать ключ.</li>
+<li><strong>Откуда ответы:</strong> Настройки → «AI» → «Это устройство» (Apple Intelligence: бесплатно и без сети, но слабо по-русски и на иврите) или «Claude» (ваш ключ API Anthropic: быстро и точно, платно).</li>
+<li><strong>Claude:</strong> ключ вводится в Настройки → «AI» или в Wiseshelf Catalog на Mac и хранится в Связке ключей. Перед первым запросом приложение спрашивает согласие на отправку текста книги в Anthropic. Месячный лимит расходов задаётся там же (по умолчанию 5 $), ниже показаны расходы по месяцам.</li>
+<li><strong>Предупреждения:</strong> плашка в книге и строка в Настройки → «AI», когда за месяц израсходовано 50, 75 и 90 % лимита, когда лимит исчерпан и когда Anthropic перестал принимать ключ.</li>
 <li><strong>Сюжет до этого места (✦):</strong> пересказ, текущая глава, персонажи, а с Claude ещё и «Мир»: места и термины с тем, где они упоминались. Открывается на половину экрана, тяните вверх для полного.</li>
 <li><strong>Объяснить:</strong> выделите слово или фразу → «Объяснить».</li>
 <li><strong>Ранее в книге:</strong> при открытии книги после трёх и более дней перерыва появляется плашка с предложением пересказа. Ничего не создаётся, пока вы её не нажмёте.</li>
@@ -331,12 +350,17 @@
 <li><strong>Статусы:</strong> «Читаю» (начата и не закончена), «Хочу прочитать», «Прочитано».</li>
 <li><strong>Коллекции:</strong> книга может быть в нескольких; создаются из меню книги.</li>
 <li><strong>Показ и сортировка:</strong> кнопка у заголовка списка: все, по статусу, по коллекции; по недавним, дате добавления, названию, автору, прогрессу.</li>
-<li><strong>Оформление:</strong> «…» → «Оформление»: стиль библиотеки (от «Кабинета» до «Стекла»), размер обложек, цвет акцента, язык приложения.</li>
+<li><strong>Оформление:</strong> Настройки → «Оформление»: стиль библиотеки (от «Кабинета» до «Стекла», а также сиреневая «Лаванда» и тёмный фиолетовый «Аметист» — они сразу берут свой акцент), размер обложек, цвет акцента (золото, бордо, синий, зелёный, сирень, фиолетовый).</li>
 <li><strong>Меню книги (долгое нажатие на обложку, и на полке «Продолжить чтение»):</strong> копировать «Автор — Название», «Поделиться ссылкой», автор и серия в каталоге, отметить прочитанной, коллекции, блокнот, удалить загрузку, удалить из библиотеки.</li>
 <li><strong>Статистика чтения:</strong> «…» → «Статистика чтения»: сегодня, дни подряд, 30 дней, год, скорость, цель на год, прочитанное за год.</li>
 </ul>
-<h3>Язык приложения</h3>
-<p>«…» → «Оформление» → «Язык»: как в системе (по умолчанию), English, Русский или עברית. Новый язык включается при следующем запуске. На Mac — в настройках Wiseshelf Catalog, с кнопкой «Перезапустить».</p>
+<h3>Настройки</h3>
+<p>Шестерёнка слева вверху в «Библиотеке» и «Каталоге» (на iPad — внизу боковой панели) открывает «Настройки»: язык приложения, «Оформление», «Открывать книгу при запуске», папка каталога (выбрать другую, обновить), «Гостевые папки», «Библиотека и место», уведомления о новинках и о новом в папках, «AI» и «О программе». В меню «…» осталось только то, что меняет список на экране: фильтры, жанры и сортировка в каталоге, статистика и слова в библиотеке.</p>
+<ul>
+<li><strong>Кто читает:</strong> на одном iPad или iPhone может читать кто-то ещё, не трогая ваше. «Гость» или свой профиль с именем («Добавить читателя»): у каждого свои настройки чтения и темы (со своими шрифтами и картинками), места в книгах, закладки, выделения, статусы, время чтения, статистика, оформление библиотеки, свои добавленные книги и слова — только на этом устройстве, без iCloud. Книги общие; ваши записи, iCloud и другие ваши устройства не меняются. Пока читает гость, под заголовком «Библиотеки» и книги написано «Читает: …». «Удалить» у гостя убирает вашу книгу только с его полки; добавленные им книги удаляются совсем. Пока читает гость, то, что вы меняете на других устройствах, ждёт и приходит, когда вы вернётесь. Профиль можно переименовать или удалить (свайпом или долгим нажатием) вместе с его данными; у «Гостя» — «Стереть данные гостя».</li>
+<li><strong>Язык:</strong> как в системе (по умолчанию), English, Русский или עברית. Новый язык включается при следующем запуске.</li>
+<li><strong>На Mac:</strong> Wiseshelf Catalog → «Настройки», по вкладкам: «Основные» (язык, проверки, место), «Оформление», «Гостевые папки», «Новинки» и «AI».</li>
+</ul>
 <h2 id="ru9">9. Каталог папки с книгами</h2>
 <p>Каталог показывает книги вашей папки в iCloud Drive по авторам, сериям и жанрам, даже те, что не скачаны на устройство.</p>
 <div class="shots"><figure class="shot phone"><img src="img/ru/phone-08-catalog.jpg" alt="Каталог на iPhone" loading="lazy"><figcaption>Каталог на iPhone</figcaption></figure></div>
@@ -345,6 +369,7 @@
 <li><strong>Режимы:</strong> авторы, серии, книги, жанры; избранные авторы и серии (звёздочка).</li>
 <li><strong>Поиск</strong> по названию, автору, серии и жанру. Сначала то, что начинается с введённого, потом совпадения по целому слову. Над книгами — подходящие авторы и серии; автора можно найти и по другому написанию имени («Strugatsky», «Amos Oz»).</li>
 <li><strong>Сначала новые / старые:</strong> учитывается год первой публикации, если он известен; год виден рядом с книгой.</li>
+<li><strong>Сначала недавно добавленные:</strong> по дню, когда книга появилась в каталоге, — так легко найти книгу, положенную пару месяцев назад. Для книг, что были раньше, берётся дата файла.</li>
 <li><strong>Карточка книги:</strong> аннотация, серия, жанры; «Читать» добавляет книгу в библиотеку; «Поделиться ссылкой».</li>
 <li><strong>Загрузки:</strong> значок у скачанных книг, фильтр «Только скачанные», «Удалить загрузку», «Освободить место».</li>
 </ul>
@@ -364,12 +389,13 @@
 <p>Можно добавить в каталог чужую общую папку iCloud — например, книги родных или друзей.</p>
 <ol>
 <li>Владелец папки открывает вам общий доступ к ней в iCloud Drive.</li>
-<li>В каталоге: «…» → «Гостевые папки…» → «Добавить» и выберите эту папку.</li>
+<li>Настройки → «Гостевые папки» → «Добавить» и выберите эту папку.</li>
 <li>Её книги появятся рядом с вашими, со значком 👥 и именем папки.</li>
 </ol>
 <ul>
 <li>Книга, которая есть и у вас, и у гостя, показывается один раз (ваша важнее). Серии и авторы собираются из всех папок; у автора и серии видно, сколько книг из каждой гостевой папки.</li>
-<li><strong>Фильтр папок:</strong> «Все папки / Моя папка / Гостевые / &lt;папка&gt;».</li>
+<li><strong>Переключатель над списками:</strong> «Все книги / Мои / Гостевые». Страницы авторов и серий следуют ему.</li>
+<li><strong>Фильтр папок</strong> в меню: «Все папки / Моя папка / Гостевые / &lt;папка&gt;».</li>
 <li><strong>«Скопировать в мою папку…»</strong> в карточке гостевой книги: копия ложится по тому же пути, существующий файл не заменяется.</li>
 <li>В гостевую папку Wiseshelf ничего не пишет.</li>
 <li>Список гостевых папок переносится между вашими устройствами, но доступ к папке каждое устройство даёт само (кнопка «Подключить…»). Книги недоступной папки серые.</li>
@@ -379,10 +405,18 @@
 <ul>
 <li><strong>«Поделиться ссылкой»</strong> — в карточке книги каталога, в меню книги и в карточке книги в читалке. Уходит «Название — Автор» и ссылка; в ней нет файла, пути и вашего имени.</li>
 <li>У получателя с Wiseshelf ссылка открывает ту же книгу в его папках (своей или гостевой). Без приложения открывается страница сайта с названием, автором и кнопкой App Store.</li>
+<li><strong>Ссылка на это место</strong> — в карточке книги в читалке (нажатие на верхнюю строку → «Поделиться»). В ней ещё и короткая цитата начала страницы (до 80 знаков). У получателя карточка книги покажет «Открыть на присланном месте»; его место остаётся под плашкой возврата.</li>
+<li><strong>Ссылка на автора или серию</strong> — кнопка «Поделиться» на их странице и в меню по долгому нажатию (на Mac — по правому щелчку).</li>
 <li><strong>Книги нет:</strong> лист с обложкой и аннотацией с FantLab, кнопками «Найти в каталоге» и «Запомнить».</li>
 <li><strong>«Хочу прочитать»:</strong> запомненные книги — с обложкой, автором и меткой: зелёная «В вашей папке» или оранжевая «Нет в ваших папках». Когда книга появится в вашей или гостевой папке, она поднимается наверх и отмечается. Список общий для iPhone, iPad и Mac. Меню книги ведёт к автору и серии в каталоге.</li>
 </ul>
-<h3>9.5. Новинки</h3>
+<h3>9.5. Новое в папках</h3>
+<p>Книги, которые появились в вашей папке или в гостевой папке, собираются в «Новом в папках» (строка в каталоге на iPhone, пункт боковой панели на iPad и Mac): по папкам, новые сверху, 30 дней. Непросмотренные отмечены точкой, их число видно у строки. Приходит уведомление, например «Новое в „Дима“: 2» с названиями; его можно выключить в меню раздела.</p>
+<ul>
+<li>Не считаются новыми: книги при первом запуске, книги только что добавленной гостевой папки, перемещённые файлы и книги, которые вы сами импортировали на этом устройстве.</li>
+<li>Каждое устройство помнит своё. iPhone и iPad узнают о новых книгах гостя, когда прочтут его каталог: при открытии приложения или во время фоновой проверки; Mac — быстрее.</li>
+</ul>
+<h3>9.6. Новинки</h3>
 <ul>
 <li>Новые, ожидаемые и недавние книги ваших авторов по данным FantLab и Open Library, с обложкой и аннотацией.</li>
 <li><strong>Группировать</strong> (меню сортировки): по статусу, по авторам или по жанрам.</li>
@@ -443,13 +477,13 @@
 <p>Через ваш iCloud, без учётной записи Wiseshelf:</p>
 <ul>
 <li>место чтения, закладки, выделения и заметки, статусы и коллекции, время чтения;</li>
-<li>настройки чтения (для устройств одного вида), пресеты, оформление, избранные авторы и серии;</li>
+<li>настройки чтения (для устройств одного вида), темы (для всех устройств), оформление, избранные авторы и серии;</li>
 <li>«Хочу прочитать», список гостевых папок, скрытые новинки и связи авторов, список слов, журнал статистики, цель на год, расходы и лимит AI;</li>
 <li>ключ Claude — через Связку ключей iCloud.</li>
 </ul>
-<p>Не синхронизируются: файлы шрифтов, картинки тем, доступ к гостевым папкам (даётся на каждом устройстве), согласие на Claude (спрашивается на каждом устройстве).</p>
+<p>Не синхронизируются: «Новое в папках» (своё у каждого устройства), доступ к гостевым папкам (даётся на каждом устройстве), согласие на Claude (спрашивается на каждом устройстве).</p>
 <h2 id="ru12">12. Приватность</h2>
-<p>У Wiseshelf нет своего сервера, рекламы и слежки. По сети уходят только: имена авторов и названия книг (FantLab, Википедия, Open Library), слово для статьи Википедии и, если вы выбрали Claude, текст прочитанных страниц в Anthropic. Ссылка на книгу несёт только название и автора. В гостевые папки приложение ничего не пишет. Подробно — в политике приватности.</p>
+<p>У Wiseshelf нет своего сервера, рекламы и слежки. По сети уходят только: имена авторов и названия книг (FantLab, Википедия, Open Library), слово для статьи Википедии и, если вы выбрали Claude, текст прочитанных страниц в Anthropic. Ссылка на книгу несёт только приметы книги (название, автор, серия); ссылка на место — ещё и короткую цитату. В гостевые папки приложение ничего не пишет. Подробно — в политике приватности.</p>
 </section>
 <section lang="he" dir="rtl" data-title="Wiseshelf: מדריך למשתמש">
 <h1>Wiseshelf: מדריך למשתמש</h1>
@@ -466,7 +500,7 @@
 <h3>‏iPhone, ‏iPad ו־Mac</h3>
 <ul>
 <li><strong>iPhone:</strong> שתי לשוניות בתחתית, "ספרייה" ו"קטלוג". תצוגות הקטלוג (מחברים, סדרות, ספרים, ז׳אנרים) מוחלפות מעל הרשימה.</li>
-<li><strong>iPad:</strong> סרגל צד, כמו ב־Mac: "ספרייה", ומתחת לשם התיקייה "מחברים", "סדרות", "כל הספרים", "ז׳אנרים", "ספרים חדשים" ו"רוצה לקרוא". הכפתור בראש הסרגל מסתיר אותו ומחזיר אותו. ספר פתוח תופס את כל המסך; אחריו הסרגל חוזר.</li>
+<li><strong>iPad:</strong> סרגל צד, כמו ב־Mac: "ספרייה", ומתחת לשם התיקייה "מחברים", "סדרות", "כל הספרים", "ז׳אנרים", "ספרים חדשים" ו"רוצה לקרוא". הכפתור בראש הסרגל מסתיר אותו ומחזיר אותו. ספר פתוח תופס את כל המסך: בזמן הקריאה אין סרגל צד ואין את הכפתור שלו, והחלקה מהקצה השמאלי לא מוציאה אותו (שם נמצאת מחוות הבהירות). אחרי הספר הסרגל חוזר.</li>
 <li><strong>Mac:</strong> ‏Wiseshelf Catalog, האפליקציה הנלווית לתיקיית הספרים (פרק 10).</li>
 </ul>
 <div class="shots"><figure class="shot pad"><img src="img/he/pad-15-guest-authors.jpg" alt="iPad: סרגל הצד והמחברים בקטלוג" loading="lazy"><figcaption>iPad: סרגל הצד והמחברים בקטלוג</figcaption></figure></div>
@@ -490,13 +524,14 @@
 <div class="shots"><figure class="shot phone"><img src="img/he/phone-03-settings.jpg" alt="הגדרות הקריאה מעל הדף" loading="lazy"><figcaption>הגדרות הקריאה מעל הדף</figcaption></figure></div>
 <p>הגיליון נפתח בחצי גובה והספר נראה דרכו; משכו אותו למעלה כדי לראות הכול ואת תצוגת הטקסט.</p>
 <ul>
-<li><strong>ערכות:</strong> צירופים שמורים של ערכת נושא, גופן ועימוד, משותפים לכל המכשירים שלכם.</li>
-<li><strong>ערכות נושא:</strong> בהירה, ספיה, אפורה, כהה, שחורה, וערכות משלכם.</li>
+<li><strong>ערכות נושא:</strong> ערכת נושא היא המראה כולו: גרסה בהירה וגרסה כהה, הגופן, גודלו והפריסה. מובנות: בהירה ↔ כהה, ספיה ↔ ספיה כהה, אפורה ↔ שחורה, לילך ↔ שזיף, לבנדר ↔ לילה סגול, וגם ערכות משלכם.</li>
 <ul>
-<li>"ערכה חדשה" מעתיקה את הנוכחית. לערכה שלכם יש שם, צבעים, גופן ומה שמתחת לטקסט: מרקם נייר (נייר, פשתן, קנבס) או תמונה משלכם, ועוצמתה.</li>
-<li>התמונה נשארת במכשיר הזה בלבד.</li>
+<li>הגופן והפריסה נקבעים בתוך ערכת הנושא, לכל ערכה משלה: "גופן ופריסה של „…”" פותח את דף הערכה עם דוגמת טקסט, "גופן" (גודל, עובי, משפחת גופן) ו"פריסה" (מרווחים, שוליים, הזחות, יישור, מקפים). ערכה אחרת מביאה את שלה. "גודל גופן אחד לכל הערכות" משאיר את הגודל למכשיר, ואז הוא נמצא תחת "עמודים".</li>
+<li>"ערכת נושא חדשה" מעתיקה את הנוכחית. בדף של ערכה משלכם קובעים גם שם ואת שתי הגרסאות: צבעים ומה שמתחת לטקסט (מרקם נייר — נייר, נייר ישן, נייר אורז, פשתן, קנבס — או תמונה משלכם, ועוצמתה). "גוון" קובע מיד את צבע הנייר — לבן, ספיה, לילך, לבנדר או אפור (כהים בגרסה הכהה) — והמרקם או התמונה מקבלים את הגוון הזה.</li>
+<li>לחיצה ארוכה על העיגול של ערכה: "איפוס גופן ופריסה" (הצבעים נשארים), ובערכה משלכם גם "מחיקת ערכת הנושא" — עם אישור, בכל המכשירים שלכם. אותו דבר בתחתית דף הערכה.</li>
+<li>הערכות שלכם, עם התמונות והגופנים שלכם, מגיעות לכל המכשירים שלכם, iPhone ו־iPad כאחד. ההגדרות השמורות מגרסאות קודמות הפכו לערכות נושא.</li>
 </ul>
-<li><strong>ערכה כהה אוטומטית:</strong> יחד עם המערכת או לפי תאורת הסביבה. מצב התאורה מעריך חשכה לפי הבהירות שהבהירות האוטומטית בוחרת; הסף "כהה מתחת ל־" ניתן לכוונון, והערך הנוכחי מוצג לצדו.</li>
+<li><strong>ערכה כהה אוטומטית:</strong> עוברת לגרסה הכהה של הערכה יחד עם המערכת, לפי תאורת הסביבה, או תמיד. מצב התאורה מעריך חשכה לפי הבהירות שהבהירות האוטומטית בוחרת; הסף "כהה מתחת ל־" ניתן לכוונון, והערך הנוכחי מוצג לצדו.</li>
 <li><strong>גופן:</strong> גודל, משקל, גופן. ברשימת הגופנים אפשר להוסיף קובצי גופן משלכם (‎.ttf, ‎.otf, ‎.ttc). הם נשארים במכשיר הזה.</li>
 <li><strong>עימוד:</strong> גלילה או עמודים, סגנון הדפדוף (החלקה, קיפול, ללא), מרווח שורות, שוליים, הזחה ומרווח פסקאות, מרווח מילים ואותיות, יישור, מיקוף.</li>
 <li><strong>עיצוב מקורי:</strong> שמירה על העימוד של המוציא לאור.</li>
@@ -530,14 +565,14 @@
 <li><strong>כרטיס מילה:</strong> בחרו מילה ← "כרטיס מילה". מוצגים המשפט, מילון המערכת, תרגום והערך בוויקיפדיה.</li>
 <li><strong>רשימת מילים:</strong> ספרייה ← "…" ← "מילים". כל מילה שפתחתם לה כרטיס או "הסבר" נכנסת לשם.</li>
 <li><strong>חזרה:</strong> כרטיסיות במרווחים של 1, 3, 7, 16, 35 ו־90 יום. תשובה נכונה מרחיקה את המילה; "שוב" מחזיר אותה להתחלה.</li>
-<li><strong>רמזים מעל מילים:</strong> "AI…" ← "רמזים למילים". מופעלים בנפרד לספרים באנגלית, בעברית וברוסית; בוחרים כמה ובאיזו שפה. הם פועלים רק עם Claude ונספרים במגבלה שלכם.</li>
+<li><strong>רמזים מעל מילים:</strong> הגדרות ← "AI" ← "רמזים למילים". מופעלים בנפרד לספרים באנגלית, בעברית וברוסית; בוחרים כמה ובאיזו שפה. הם פועלים רק עם Claude ונספרים במגבלה שלכם.</li>
 </ul>
 <h2 id="he7">7. עזרת AI</h2>
 <p>כל תכונות ה־AI רואות רק את העמודים שכבר קראתם, ולכן אינן חושפות את העלילה.</p>
 <ul>
-<li><strong>מאין התשובות:</strong> "AI…" ← "המכשיר הזה" (Apple Intelligence: חינם וללא רשת, אך חלש ברוסית ובעברית) או "Claude" (מפתח ה־API שלכם ב־Anthropic: מהיר ומדויק, בתשלום).</li>
-<li><strong>Claude:</strong> המפתח מוזן ב־"AI…" או ב־Wiseshelf Catalog ב־Mac ונשמר בצרור המפתחות. לפני הבקשה הראשונה האפליקציה מבקשת הסכמה לשליחת טקסט הספר ל־Anthropic. גם מגבלת ההוצאה החודשית נקבעת שם (5 דולר כברירת מחדל); ההוצאות לפי חודשים מוצגות מתחתיה.</li>
-<li><strong>אזהרות:</strong> כרזה בספר ושורה ב־"AI…" כשהוצאו 50, 75 ו־90% מהמגבלה החודשית, כשהמגבלה הגיעה לסופה, וכש־Anthropic מפסיק לקבל את המפתח.</li>
+<li><strong>מאין התשובות:</strong> הגדרות ← "AI" ← "המכשיר הזה" (Apple Intelligence: חינם וללא רשת, אך חלש ברוסית ובעברית) או "Claude" (מפתח ה־API שלכם ב־Anthropic: מהיר ומדויק, בתשלום).</li>
+<li><strong>Claude:</strong> המפתח מוזן בהגדרות ← "AI" או ב־Wiseshelf Catalog ב־Mac ונשמר בצרור המפתחות. לפני הבקשה הראשונה האפליקציה מבקשת הסכמה לשליחת טקסט הספר ל־Anthropic. גם מגבלת ההוצאה החודשית נקבעת שם (5 דולר כברירת מחדל); ההוצאות לפי חודשים מוצגות מתחתיה.</li>
+<li><strong>אזהרות:</strong> כרזה בספר ושורה בהגדרות ← "AI" כשהוצאו 50, 75 ו־90% מהמגבלה החודשית, כשהמגבלה הגיעה לסופה, וכש־Anthropic מפסיק לקבל את המפתח.</li>
 <li><strong>העלילה עד כאן (✦):</strong> תקציר, הפרק הנוכחי, הדמויות, ועם Claude גם "עולם": מקומות ומונחים והיכן הוזכרו. נפתח בחצי גובה; משכו למעלה לתצוגה מלאה.</li>
 <li><strong>הסבר:</strong> בחרו מילה או ביטוי ← "הסבר".</li>
 <li><strong>בפרקים הקודמים:</strong> כשפותחים ספר אחרי הפסקה של שלושה ימים או יותר, כרזה מציעה תקציר. דבר אינו נוצר עד שמקישים עליה.</li>
@@ -549,12 +584,19 @@
 <li><strong>מצבים:</strong> בקריאה (התחלתם ולא סיימתם), רוצה לקרוא, נקרא.</li>
 <li><strong>אוספים:</strong> ספר יכול להיות בכמה אוספים; יוצרים אותם מתפריט הספר.</li>
 <li><strong>תצוגה ומיון:</strong> הכפתור ליד כותרת הרשימה: הכול, לפי מצב, לפי אוסף; לפי אחרונים, תאריך הוספה, שם, מחבר, התקדמות.</li>
-<li><strong>מראה:</strong> "…" ← "מראה": סגנון הספרייה (מ"חדר עבודה" ועד "זכוכית"), גודל הכריכות, צבע ההדגשה, שפת האפליקציה.</li>
+<li><strong>מראה:</strong> הגדרות ← "מראה": סגנון הספרייה (מ"חדר עבודה" ועד "זכוכית", וגם „לבנדר” בגוון לילך ו„אמטיסט” בסגול כהה, שמביאים צבע הדגשה משלהם), גודל הכריכות, צבע ההדגשה (זהב, בורדו, כחול, ירוק, לילך, סגול).</li>
 <li><strong>תפריט הספר (לחיצה ארוכה על כריכה, גם במדף "המשך קריאה"):</strong> העתקת "מחבר — שם", "שיתוף קישור", המחבר והסדרה בקטלוג, סימון כנקרא, אוספים, מחברת, הסרת ההורדה, הסרה מהספרייה.</li>
 <li><strong>סטטיסטיקת קריאה:</strong> "…" ← "סטטיסטיקת קריאה": היום, רצף ימים, 30 יום, השנה, מהירות, יעד שנתי, הספרים שסיימתם השנה.</li>
 </ul>
-<h3>שפת האפליקציה</h3>
-<p>"…" ← "מראה" ← "שפה": כמו במערכת (ברירת המחדל), English‏, Русский או עברית. השפה החדשה מופעלת בפתיחה הבאה של האפליקציה. ב־Mac היא בהגדרות של Wiseshelf Catalog, עם כפתור "הפעלה מחדש".</p>
+<h3>הגדרות</h3>
+<p>גלגל השיניים בפינה העליונה של "ספרייה" ו"קטלוג" (ב־iPad — בתחתית סרגל הצד) פותח את ההגדרות: שפת האפליקציה, "מראה", "פתיחת ספר בהפעלה", תיקיית הקטלוג (בחירת אחרת, סריקה מחדש), "תיקיות אורחים", "ספרייה ומקום", התראות על ספרים חדשים ועל חדש בתיקיות, "AI" ו"אודות". בתפריטי "…" נשאר רק מה שמשנה את הרשימה שלפניכם: מסננים, ז'אנרים ומיון בקטלוג, סטטיסטיקה ומילים בספרייה.</p>
+<ul>
+<li><strong>מי קורא:</strong> מישהו אחר יכול לקרוא ב־iPad או ב־iPhone שלכם בלי לגעת בשלכם. "אורח", או פרופיל עם שם ("הוספת קורא"): לכל אחד הגדרות קריאה וערכות נושא משלו (עם הגופנים והתמונות שלו), מקומות בספרים, סימניות, הדגשות, סטטוסים, זמן קריאה, סטטיסטיקה, מראה הספרייה, הספרים שהוסיף ומילים — במכשיר הזה בלבד, בלי iCloud. הספרים משותפים; הרשומות שלכם, ה־iCloud והמכשירים האחרים לא משתנים. בזמן שאורח קורא, מתחת לכותרת הספרייה והספר מופיע "קורא/ת: …". "מחיקה" אצל אורח רק מורידה את הספר שלכם מהמדף שלו; ספרים שהאורח הוסיף נמחקים לגמרי. מה שאתם משנים במכשירים אחרים בזמן שאורח קורא מחכה ומגיע כשאתם חוזרים. אפשר לשנות שם של פרופיל או למחוק אותו עם הנתונים שלו (החלקה או לחיצה ארוכה); ל"אורח" יש "מחיקת נתוני האורח".</li>
+</ul>
+<ul>
+<li><strong>שפה:</strong> כמו במערכת (ברירת המחדל), English‏, Русский או עברית. השפה החדשה מופעלת בפתיחה הבאה של האפליקציה.</li>
+<li><strong>ב־Mac:</strong> Wiseshelf Catalog ← "הגדרות", בכרטיסיות: כללי (שפה, בדיקות, מקום), מראה, תיקיות אורחים, ספרים חדשים ו־AI.</li>
+</ul>
 <h2 id="he9">9. קטלוג של תיקיית הספרים</h2>
 <p>הקטלוג מציג את ספרי התיקייה שלכם ב־iCloud Drive לפי מחברים, סדרות וז׳אנרים, כולל אלה שלא הורדו למכשיר.</p>
 <div class="shots"><figure class="shot phone"><img src="img/he/phone-08-catalog.jpg" alt="הקטלוג ב־iPhone" loading="lazy"><figcaption>הקטלוג ב־iPhone</figcaption></figure></div>
@@ -563,6 +605,7 @@
 <li><strong>תצוגות:</strong> מחברים, סדרות, ספרים, ז׳אנרים; מחברים וסדרות מועדפים (הכוכב).</li>
 <li><strong>חיפוש</strong> לפי שם, מחבר, סדרה וז׳אנר. קודם מה שמתחיל במה שהקלדתם, אחר כך התאמות של מילה שלמה. מעל הספרים מוצגים מחברים וסדרות מתאימים; אפשר למצוא מחבר גם לפי כתיב אחר של שמו ("Amos Oz", "עמוס עוז").</li>
 <li><strong>החדשים / הישנים קודם:</strong> לפי שנת הפרסום הראשונה כשהיא ידועה; השנה מוצגת ליד הספר.</li>
+<li><strong>שנוספו לאחרונה קודם:</strong> לפי היום שבו הספר הגיע לקטלוג, כך שקל למצוא ספר ששמתם לפני כמה חודשים. ספרים שהיו שם קודם ממוינים לפי תאריך הקובץ.</li>
 <li><strong>כרטיס ספר:</strong> תקציר, סדרה, ז׳אנרים; "קריאה" מוסיף את הספר לספרייה; "שיתוף קישור".</li>
 <li><strong>הורדות:</strong> סימון על ספרים שהורדו, הסינון "רק ספרים שהורדו", "הסרת ההורדה", "פינוי מקום".</li>
 </ul>
@@ -582,11 +625,12 @@
 <p>אפשר להוסיף לקטלוג תיקיית iCloud משותפת של מישהו אחר, למשל הספרים של בני משפחה או חברים.</p>
 <ol>
 <li>בעל התיקייה משתף אתכם בה ב־iCloud Drive.</li>
-<li>בקטלוג: "…" ← "תיקיות אורחים…" ← הוסיפו את התיקייה.</li>
+<li>הגדרות ← "תיקיות אורחים" ← הוסיפו את התיקייה.</li>
 <li>הספרים שלה יופיעו ליד שלכם, עם הסמל 👥 ושם התיקייה.</li>
 </ol>
 <ul>
 <li>ספר שיש לשניכם מוצג פעם אחת (שלכם קודם). סדרות ומחברים נאספים מכל התיקיות; ליד מחבר וסדרה רואים כמה ספרים מגיעים מכל תיקיית אורח.</li>
+<li><strong>בורר מעל הרשימות:</strong> כל הספרים / שלי / של אורחים. גם דפי הסופרים והסדרות לפיו.</li>
 <li><strong>סינון תיקיות:</strong> כל התיקיות / התיקייה שלי / תיקיות אורחים / תיקייה אחת.</li>
 <li><strong>"העתקה לתיקייה שלי…"</strong> בכרטיס של ספר אורח: העותק נשמר באותו נתיב; קובץ קיים לעולם אינו מוחלף.</li>
 <li>Wiseshelf לעולם אינה כותבת דבר לתיקיית אורח.</li>
@@ -597,10 +641,18 @@
 <ul>
 <li><strong>"שיתוף קישור"</strong> נמצא בכרטיס הספר בקטלוג, בתפריט הספר ובכרטיס הספר בקורא. נשלחים "שם — מחבר" וקישור; אין בו קובץ, נתיב או את השם שלכם.</li>
 <li>עם Wiseshelf הקישור פותח את אותו ספר בתיקיות של מי שקיבל אותו (שלו או של אורח). בלי האפליקציה נפתח דף אינטרנט עם השם, המחבר וכפתור App Store.</li>
+<li><strong>קישור למקום הזה</strong> נמצא בכרטיס הספר בקורא (הקשה על השורה העליונה ואז שיתוף). יש בו גם ציטוט קצר מתחילת העמוד (עד 80 תווים). אצל מי שקיבל, כרטיס הספר מציג "פתיחה במקום שנשלח"; המקום שלו נשמר בכפתור החזרה.</li>
+<li><strong>קישור לסופר או לסדרה:</strong> כפתור השיתוף בדף שלהם ובתפריט הלחיצה הארוכה (ב־Mac: לחיצה ימנית).</li>
 <li><strong>הספר אינו בתיקיות:</strong> גיליון עם הכריכה והתקציר מ־FantLab, "חיפוש בקטלוג" ו"לזכור".</li>
 <li><strong>רוצה לקרוא:</strong> הספרים שנשמרו, עם כריכה, מחבר ותווית: ירוקה "נמצא בתיקיות שלך" או כתומה "לא בתיקיות שלך". כשספר מופיע בתיקייה שלכם או בתיקיית אורח, הוא עולה למעלה ומסומן. הרשימה משותפת ל־iPhone, ל־iPad ול־Mac. תפריט הספר מוביל למחבר ולסדרה בקטלוג.</li>
 </ul>
-<h3>9.5. ספרים חדשים</h3>
+<h3>9.5. חדש בתיקיות</h3>
+<p>ספרים שמופיעים בתיקייה שלכם או בתיקיית אורח נאספים ב"חדש בתיקיות" (שורה בקטלוג ב־iPhone, פריט בסרגל הצד ב־iPad וב־Mac): לפי תיקיות, החדשים למעלה, למשך 30 יום. ספרים שעוד לא ראיתם מסומנים בנקודה, ומספרם מוצג ליד השורה. מגיעה התראה, למשל "חדש ב„דני”: 2" עם השמות; אפשר לכבות אותה בתפריט המדור.</p>
+<ul>
+<li>לא נחשבים חדשים: ספרים בהפעלה הראשונה, ספרי תיקיית אורח שזה עתה הוספתם, קבצים שהועברו, וספרים שייבאתם בעצמכם במכשיר הזה.</li>
+<li>כל מכשיר זוכר לעצמו. ה־iPhone וה־iPad לומדים על ספרים חדשים של אורח כשהם קוראים את הקטלוג שלו: בפתיחת האפליקציה או בבדיקה ברקע; ה־Mac מהר יותר.</li>
+</ul>
+<h3>9.6. ספרים חדשים</h3>
 <ul>
 <li>ספרים חדשים, צפויים ואחרונים של המחברים שלכם, מ־FantLab ומ־Open Library, עם כריכה ותקציר.</li>
 <li><strong>קיבוץ</strong> (בתפריט המיון): לפי מצב, לפי מחברים או לפי ז׳אנרים.</li>
@@ -661,13 +713,13 @@
 <p>דרך ה־iCloud שלכם, בלי חשבון Wiseshelf:</p>
 <ul>
 <li>מקום הקריאה, סימניות, הדגשות והערות, מצבים ואוספים, זמן קריאה;</li>
-<li>הגדרות קריאה (בין מכשירים מאותו סוג), ערכות, מראה, מחברים וסדרות מועדפים;</li>
+<li>הגדרות קריאה (בין מכשירים מאותו סוג), ערכות נושא (בין כל המכשירים), מראה, מחברים וסדרות מועדפים;</li>
 <li>"רוצה לקרוא", רשימת תיקיות האורחים, ספרים חדשים מוסתרים וקישורי מחברים, רשימת המילים, יומן הסטטיסטיקה, היעד השנתי, הוצאות ה־AI והמגבלה;</li>
 <li>מפתח Claude, דרך צרור המפתחות של iCloud.</li>
 </ul>
-<p>לא מסונכרנים: קובצי גופנים, תמונות של ערכות נושא, הגישה לתיקיות אורחים (ניתנת בכל מכשיר), ההסכמה ל־Claude (נשאלת בכל מכשיר).</p>
+<p>לא מסונכרנים: "חדש בתיקיות" (לכל מכשיר משלו), הגישה לתיקיות אורחים (ניתנת בכל מכשיר), ההסכמה ל־Claude (נשאלת בכל מכשיר).</p>
 <h2 id="he12">12. פרטיות</h2>
-<p>ל־Wiseshelf אין שרת משלה, אין פרסום ואין מעקב. ברשת עוברים רק: שמות מחברים וספרים (FantLab, ויקיפדיה, Open Library), מילה לצורך הערך שלה בוויקיפדיה, ואם בחרתם ב־Claude, טקסט העמודים שקראתם, אל Anthropic. קישור לספר נושא רק את שם הספר ואת המחבר. האפליקציה לעולם אינה כותבת לתיקיות אורחים. הפרטים במדיניות הפרטיות.</p>
+<p>ל־Wiseshelf אין שרת משלה, אין פרסום ואין מעקב. ברשת עוברים רק: שמות מחברים וספרים (FantLab, ויקיפדיה, Open Library), מילה לצורך הערך שלה בוויקיפדיה, ואם בחרתם ב־Claude, טקסט העמודים שקראתם, אל Anthropic. קישור לספר נושא רק את פרטי הספר (שם, מחבר, סדרה); קישור למקום נושא גם ציטוט קצר. האפליקציה לעולם אינה כותבת לתיקיות אורחים. הפרטים במדיניות הפרטיות.</p>
 </section>
 <footer>
 <p><a href="https://github.com/IgorGorelik/wiseshelf-app/issues" data-en="Support: GitHub Issues" data-ru="Поддержка: GitHub Issues" data-he="תמיכה: GitHub Issues">Support: GitHub Issues</a></p>
