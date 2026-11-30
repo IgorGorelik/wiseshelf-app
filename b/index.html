@@ -21,26 +21,35 @@
 <body>
 <main>
 <div class="hero"><img src="../icon.png" alt=""><div><h1>Wiseshelf</h1></div></div>
-<div class="book"><h1 id="title"></h1><p id="authors"></p><p id="series"></p></div>
+<div class="book"><h1 id="title"></h1><p id="authors"></p><p id="series"></p><p id="quote" dir="auto"></p></div>
 <p id="note"></p>
 <div class="actions">
 <a id="open" class="primary" href="wiseshelf://b"></a>
-<a id="store" href="https://apps.apple.com/app/id6839266000"></a>
+<a id="store" href="https://apps.apple.com/app/id6839116856"></a>
 </div>
 <p id="hint" class="note"></p>
 </main>
 <script>
 // The book's marks are after "#": they never reach the server. Book links: docs/book-links.md in the app's repository.
 const T = {
-  en: { note: "Someone sent you a link to this book. If you have Wiseshelf, it opens the book in your own folders.",
+  en: { author: "Someone sent you a link to this author. If you have Wiseshelf, it shows their books in your folders.",
+        series: "Someone sent you a link to this series. If you have Wiseshelf, it shows its books in your folders.",
+        place: "Someone sent you a link to a place in this book. If you have Wiseshelf, it opens your copy there.",
+        note: "Someone sent you a link to this book. If you have Wiseshelf, it opens the book in your own folders.",
         open: "Open in Wiseshelf", store: "Get Wiseshelf on the App Store",
         hint: "The link carries no book file: the book opens if it is in your books folder or in a folder shared with you.",
         bad: "This link to a book is incomplete." },
-  ru: { note: "Вам прислали ссылку на эту книгу. Если у вас есть Wiseshelf, книга откроется в ваших папках.",
+  ru: { author: "Вам прислали ссылку на автора. Если у вас есть Wiseshelf, она покажет его книги в ваших папках.",
+        series: "Вам прислали ссылку на серию. Если у вас есть Wiseshelf, она покажет её книги в ваших папках.",
+        place: "Вам прислали ссылку на место в этой книге. Если у вас есть Wiseshelf, ваша книга откроется там же.",
+        note: "Вам прислали ссылку на эту книгу. Если у вас есть Wiseshelf, книга откроется в ваших папках.",
         open: "Открыть в Wiseshelf", store: "Wiseshelf в App Store",
         hint: "В ссылке нет файла книги: она откроется, если есть в вашей папке с книгами или в папке, к которой вам дали доступ.",
         bad: "Ссылка на книгу неполная." },
-  he: { note: "שלחו לך קישור לספר הזה. אם Wiseshelf מותקנת אצלך, הספר ייפתח מהתיקיות שלך.",
+  he: { author: "שלחו לך קישור לסופר הזה. אם Wiseshelf מותקנת אצלך, היא תציג את הספרים שלו בתיקיות שלך.",
+        series: "שלחו לך קישור לסדרה הזאת. אם Wiseshelf מותקנת אצלך, היא תציג את הספרים שלה בתיקיות שלך.",
+        place: "שלחו לך קישור למקום בספר הזה. אם Wiseshelf מותקנת אצלך, העותק שלך ייפתח שם.",
+        note: "שלחו לך קישור לספר הזה. אם Wiseshelf מותקנת אצלך, הספר ייפתח מהתיקיות שלך.",
         open: "פתיחה ב-Wiseshelf", store: "Wiseshelf ב-App Store",
         hint: "בקישור אין קובץ של ספר: הספר ייפתח אם הוא נמצא בתיקיית הספרים שלך או בתיקייה ששיתפו איתך.",
         bad: "הקישור לספר אינו שלם." }
@@ -59,10 +68,11 @@ try {
 const set = (id, text) => { document.getElementById(id).textContent = text || ""; };
 if (book && book.t) {
   set("title", book.t);
-  set("authors", (book.a || []).join(", "));
-  if (book.s) set("series", book.s + (book.n ? " · " + book.n : ""));
+  if (book.k !== "author") set("authors", (book.a || []).join(", "));
+  if (book.p && book.p.q) set("quote", "“" + book.p.q.trim().replace(/\s+/g, " ") + "…”");
+  if (book.s && !book.k) set("series", book.s + (book.n ? " · " + book.n : ""));
   document.title = book.t + " — Wiseshelf";
-  set("note", t.note);
+  set("note", book.k === "author" ? t.author : book.k === "series" ? t.series : book.p ? t.place : t.note);
 } else {
   set("note", t.bad);
 }
