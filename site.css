@@ -47,3 +47,9 @@ section[lang].on{display:block}
 .film figcaption{font-weight:600;margin-top:6px;line-height:1.35}
 .film .len{color:var(--muted);font-weight:400;font-size:.9rem;margin-inline-start:6px;unicode-bidi:isolate;direction:ltr}
 @media (max-width:520px){.films{grid-template-columns:1fr}}
+.devs{display:flex;gap:4px;flex-wrap:wrap}
+.devs button{font:inherit;font-size:.9rem;background:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.devs button[aria-pressed=true]{background:var(--head);color:var(--bg);border-color:var(--head)}
+html[data-dev=iphone] [data-devs]:not([data-devs~=iphone]),html[data-dev=ipad] [data-devs]:not([data-devs~=ipad]),html[data-dev=mac] [data-devs]:not([data-devs~=mac]),html[data-dev=tv] [data-devs]:not([data-devs~=tv]){display:none}
+.shot.tv img{max-width:100%}
+.shot.todo .todo-box{border:2px dashed var(--line);border-radius:8px;padding:40px 12px;color:var(--muted);font-family:monospace;text-align:center;min-width:200px}
