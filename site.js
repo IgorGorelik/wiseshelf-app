@@ -1,11 +1,12 @@
 (function () {
-  var langs = ['en', 'ru', 'he'];
+  var langs = Array.prototype.map.call(document.querySelectorAll('.langs button'), function (b) { return b.dataset.lang; });
   function pick() {
     var q = new URLSearchParams(location.search).get('lang');
     if (langs.indexOf(q) >= 0) return q;
     try { var s = localStorage.getItem('lang'); if (langs.indexOf(s) >= 0) return s; } catch (e) {}
     var n = (navigator.language || 'en').slice(0, 2).toLowerCase();
     if (n === 'iw') n = 'he';
+    if (n === 'pt') n = 'pt-BR';
     return langs.indexOf(n) >= 0 ? n : 'en';
   }
   function show(lang) {

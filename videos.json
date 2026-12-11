@@ -1,5 +1,5 @@
 {
- "version": 29937998,
+ "version": 29949573,
  "chapters": [
   {
    "id": "guests",
@@ -7,22 +7,42 @@
    "title": {
     "ru": "Гостевые папки",
     "en": "Guest folders",
-    "he": "תיקיות אורחים"
+    "he": "תיקיות אורחים",
+    "uk": "Гостьові папки",
+    "de": "Gastordner",
+    "es": "Carpetas de invitados",
+    "fr": "Dossiers invités",
+    "pt-BR": "Pastas de convidados"
    },
    "file": {
     "ru": "v/guests-ru-phone.mp4",
     "en": "v/guests-en-phone.mp4",
-    "he": "v/guests-he-phone.mp4"
+    "he": "v/guests-he-phone.mp4",
+    "uk": "v/guests-uk-phone.mp4",
+    "de": "v/guests-de-phone.mp4",
+    "es": "v/guests-es-phone.mp4",
+    "fr": "v/guests-fr-phone.mp4",
+    "pt-BR": "v/guests-pt-BR-phone.mp4"
    },
    "cover": {
     "ru": "v/guests-ru-phone.jpg",
     "en": "v/guests-en-phone.jpg",
-    "he": "v/guests-he-phone.jpg"
+    "he": "v/guests-he-phone.jpg",
+    "uk": "v/guests-uk-phone.jpg",
+    "de": "v/guests-de-phone.jpg",
+    "es": "v/guests-es-phone.jpg",
+    "fr": "v/guests-fr-phone.jpg",
+    "pt-BR": "v/guests-pt-BR-phone.jpg"
    },
    "seconds": {
     "ru": 48,
     "en": 48,
-    "he": 49
+    "he": 49,
+    "uk": 52,
+    "de": 49,
+    "es": 54,
+    "fr": 48,
+    "pt-BR": 54
    }
   },
   {
@@ -31,22 +51,42 @@
    "title": {
     "ru": "Кто читает",
     "en": "Who's reading",
-    "he": "מי קורא"
+    "he": "מי קורא",
+    "uk": "Хто читає",
+    "de": "Wer liest",
+    "es": "Quién lee",
+    "fr": "Qui lit",
+    "pt-BR": "Quem está lendo"
    },
    "file": {
     "ru": "v/readers-ru-phone.mp4",
     "en": "v/readers-en-phone.mp4",
-    "he": "v/readers-he-phone.mp4"
+    "he": "v/readers-he-phone.mp4",
+    "uk": "v/readers-uk-phone.mp4",
+    "de": "v/readers-de-phone.mp4",
+    "es": "v/readers-es-phone.mp4",
+    "fr": "v/readers-fr-phone.mp4",
+    "pt-BR": "v/readers-pt-BR-phone.mp4"
    },
    "cover": {
     "ru": "v/readers-ru-phone.jpg",
     "en": "v/readers-en-phone.jpg",
-    "he": "v/readers-he-phone.jpg"
+    "he": "v/readers-he-phone.jpg",
+    "uk": "v/readers-uk-phone.jpg",
+    "de": "v/readers-de-phone.jpg",
+    "es": "v/readers-es-phone.jpg",
+    "fr": "v/readers-fr-phone.jpg",
+    "pt-BR": "v/readers-pt-BR-phone.jpg"
    },
    "seconds": {
     "ru": 39,
     "en": 38,
-    "he": 38
+    "he": 38,
+    "uk": 43,
+    "de": 41,
+    "es": 44,
+    "fr": 38,
+    "pt-BR": 45
    }
   },
   {
@@ -55,22 +95,42 @@
    "title": {
     "ru": "Ссылка на книгу",
     "en": "Book links",
-    "he": "קישור לספר"
+    "he": "קישור לספר",
+    "uk": "Посилання на книгу",
+    "de": "Buchlinks",
+    "es": "Enlaces a libros",
+    "fr": "Liens vers un livre",
+    "pt-BR": "Links de livros"
    },
    "file": {
     "ru": "v/links-ru-phone.mp4",
     "en": "v/links-en-phone.mp4",
-    "he": "v/links-he-phone.mp4"
+    "he": "v/links-he-phone.mp4",
+    "uk": "v/links-uk-phone.mp4",
+    "de": "v/links-de-phone.mp4",
+    "es": "v/links-es-phone.mp4",
+    "fr": "v/links-fr-phone.mp4",
+    "pt-BR": "v/links-pt-BR-phone.mp4"
    },
    "cover": {
     "ru": "v/links-ru-phone.jpg",
     "en": "v/links-en-phone.jpg",
-    "he": "v/links-he-phone.jpg"
+    "he": "v/links-he-phone.jpg",
+    "uk": "v/links-uk-phone.jpg",
+    "de": "v/links-de-phone.jpg",
+    "es": "v/links-es-phone.jpg",
+    "fr": "v/links-fr-phone.jpg",
+    "pt-BR": "v/links-pt-BR-phone.jpg"
    },
    "seconds": {
     "ru": 45,
     "en": 45,
-    "he": 45
+    "he": 45,
+    "uk": 50,
+    "de": 49,
+    "es": 48,
+    "fr": 45,
+    "pt-BR": 49
    }
   },
   {
@@ -79,22 +139,42 @@
    "title": {
     "ru": "Стиль библиотеки",
     "en": "Library styles",
-    "he": "סגנון הספרייה"
+    "he": "סגנון הספרייה",
+    "uk": "Стиль бібліотеки",
+    "de": "Bibliotheksstil",
+    "es": "Estilos de biblioteca",
+    "fr": "Styles de bibliothèque",
+    "pt-BR": "Estilos da biblioteca"
    },
    "file": {
     "ru": "v/styles-ru-phone.mp4",
     "en": "v/styles-en-phone.mp4",
-    "he": "v/styles-he-phone.mp4"
+    "he": "v/styles-he-phone.mp4",
+    "uk": "v/styles-uk-phone.mp4",
+    "de": "v/styles-de-phone.mp4",
+    "es": "v/styles-es-phone.mp4",
+    "fr": "v/styles-fr-phone.mp4",
+    "pt-BR": "v/styles-pt-BR-phone.mp4"
    },
    "cover": {
     "ru": "v/styles-ru-phone.jpg",
     "en": "v/styles-en-phone.jpg",
-    "he": "v/styles-he-phone.jpg"
+    "he": "v/styles-he-phone.jpg",
+    "uk": "v/styles-uk-phone.jpg",
+    "de": "v/styles-de-phone.jpg",
+    "es": "v/styles-es-phone.jpg",
+    "fr": "v/styles-fr-phone.jpg",
+    "pt-BR": "v/styles-pt-BR-phone.jpg"
    },
    "seconds": {
     "ru": 40,
     "en": 38,
-    "he": 38
+    "he": 38,
+    "uk": 41,
+    "de": 39,
+    "es": 41,
+    "fr": 38,
+    "pt-BR": 43
    }
   },
   {
@@ -103,22 +183,42 @@
    "title": {
     "ru": "Темы и шрифты",
     "en": "Themes and fonts",
-    "he": "ערכות וגופנים"
+    "he": "ערכות וגופנים",
+    "uk": "Теми й шрифти",
+    "de": "Designs und Schriften",
+    "es": "Temas y fuentes",
+    "fr": "Thèmes et polices",
+    "pt-BR": "Temas e fontes"
    },
    "file": {
     "ru": "v/themes-ru-phone.mp4",
     "en": "v/themes-en-phone.mp4",
-    "he": "v/themes-he-phone.mp4"
+    "he": "v/themes-he-phone.mp4",
+    "uk": "v/themes-uk-phone.mp4",
+    "de": "v/themes-de-phone.mp4",
+    "es": "v/themes-es-phone.mp4",
+    "fr": "v/themes-fr-phone.mp4",
+    "pt-BR": "v/themes-pt-BR-phone.mp4"
    },
    "cover": {
     "ru": "v/themes-ru-phone.jpg",
     "en": "v/themes-en-phone.jpg",
-    "he": "v/themes-he-phone.jpg"
+    "he": "v/themes-he-phone.jpg",
+    "uk": "v/themes-uk-phone.jpg",
+    "de": "v/themes-de-phone.jpg",
+    "es": "v/themes-es-phone.jpg",
+    "fr": "v/themes-fr-phone.jpg",
+    "pt-BR": "v/themes-pt-BR-phone.jpg"
    },
    "seconds": {
     "ru": 49,
     "en": 54,
-    "he": 50
+    "he": 50,
+    "uk": 54,
+    "de": 50,
+    "es": 51,
+    "fr": 48,
+    "pt-BR": 52
    }
   },
   {
@@ -127,22 +227,42 @@
    "title": {
     "ru": "Профили и устройства",
     "en": "Profiles and devices",
-    "he": "פרופילים ומכשירים"
+    "he": "פרופילים ומכשירים",
+    "uk": "Профілі й пристрої",
+    "de": "Profile und Geräte",
+    "es": "Perfiles y dispositivos",
+    "fr": "Profils et appareils",
+    "pt-BR": "Perfis e dispositivos"
    },
    "file": {
     "ru": "v/profiles-ru-phone.mp4",
     "en": "v/profiles-en-phone.mp4",
-    "he": "v/profiles-he-phone.mp4"
+    "he": "v/profiles-he-phone.mp4",
+    "uk": "v/profiles-uk-phone.mp4",
+    "de": "v/profiles-de-phone.mp4",
+    "es": "v/profiles-es-phone.mp4",
+    "fr": "v/profiles-fr-phone.mp4",
+    "pt-BR": "v/profiles-pt-BR-phone.mp4"
    },
    "cover": {
     "ru": "v/profiles-ru-phone.jpg",
     "en": "v/profiles-en-phone.jpg",
-    "he": "v/profiles-he-phone.jpg"
+    "he": "v/profiles-he-phone.jpg",
+    "uk": "v/profiles-uk-phone.jpg",
+    "de": "v/profiles-de-phone.jpg",
+    "es": "v/profiles-es-phone.jpg",
+    "fr": "v/profiles-fr-phone.jpg",
+    "pt-BR": "v/profiles-pt-BR-phone.jpg"
    },
    "seconds": {
     "ru": 32,
     "en": 32,
-    "he": 31
+    "he": 31,
+    "uk": 36,
+    "de": 36,
+    "es": 36,
+    "fr": 31,
+    "pt-BR": 38
    }
   },
   {
@@ -151,22 +271,42 @@
    "title": {
     "ru": "Строка состояния",
     "en": "Status bar",
-    "he": "שורת המצב"
+    "he": "שורת המצב",
+    "uk": "Рядок стану",
+    "de": "Statusleiste",
+    "es": "Barra de estado",
+    "fr": "Barre d’état",
+    "pt-BR": "Barra de status"
    },
    "file": {
     "ru": "v/statusbar-ru-phone.mp4",
     "en": "v/statusbar-en-phone.mp4",
-    "he": "v/statusbar-he-phone.mp4"
+    "he": "v/statusbar-he-phone.mp4",
+    "uk": "v/statusbar-uk-phone.mp4",
+    "de": "v/statusbar-de-phone.mp4",
+    "es": "v/statusbar-es-phone.mp4",
+    "fr": "v/statusbar-fr-phone.mp4",
+    "pt-BR": "v/statusbar-pt-BR-phone.mp4"
    },
    "cover": {
     "ru": "v/statusbar-ru-phone.jpg",
     "en": "v/statusbar-en-phone.jpg",
-    "he": "v/statusbar-he-phone.jpg"
+    "he": "v/statusbar-he-phone.jpg",
+    "uk": "v/statusbar-uk-phone.jpg",
+    "de": "v/statusbar-de-phone.jpg",
+    "es": "v/statusbar-es-phone.jpg",
+    "fr": "v/statusbar-fr-phone.jpg",
+    "pt-BR": "v/statusbar-pt-BR-phone.jpg"
    },
    "seconds": {
     "ru": 36,
     "en": 36,
-    "he": 36
+    "he": 36,
+    "uk": 41,
+    "de": 37,
+    "es": 40,
+    "fr": 35,
+    "pt-BR": 40
    }
   },
   {
@@ -175,22 +315,42 @@
    "title": {
     "ru": "Жесты в книге",
     "en": "Reader gestures",
-    "he": "מחוות בספר"
+    "he": "מחוות בספר",
+    "uk": "Жести в книзі",
+    "de": "Gesten im Buch",
+    "es": "Gestos en el libro",
+    "fr": "Gestes de lecture",
+    "pt-BR": "Gestos no livro"
    },
    "file": {
     "ru": "v/gestures-ru-phone.mp4",
     "en": "v/gestures-en-phone.mp4",
-    "he": "v/gestures-he-phone.mp4"
+    "he": "v/gestures-he-phone.mp4",
+    "uk": "v/gestures-uk-phone.mp4",
+    "de": "v/gestures-de-phone.mp4",
+    "es": "v/gestures-es-phone.mp4",
+    "fr": "v/gestures-fr-phone.mp4",
+    "pt-BR": "v/gestures-pt-BR-phone.mp4"
    },
    "cover": {
     "ru": "v/gestures-ru-phone.jpg",
     "en": "v/gestures-en-phone.jpg",
-    "he": "v/gestures-he-phone.jpg"
+    "he": "v/gestures-he-phone.jpg",
+    "uk": "v/gestures-uk-phone.jpg",
+    "de": "v/gestures-de-phone.jpg",
+    "es": "v/gestures-es-phone.jpg",
+    "fr": "v/gestures-fr-phone.jpg",
+    "pt-BR": "v/gestures-pt-BR-phone.jpg"
    },
    "seconds": {
     "ru": 42,
     "en": 41,
-    "he": 45
+    "he": 45,
+    "uk": 45,
+    "de": 42,
+    "es": 46,
+    "fr": 42,
+    "pt-BR": 48
    }
   },
   {
@@ -199,22 +359,42 @@
    "title": {
     "ru": "Выделения, заметки, слова",
     "en": "Highlights, notes, words",
-    "he": "הדגשות, הערות ומילים"
+    "he": "הדגשות, הערות ומילים",
+    "uk": "Виділення, нотатки, слова",
+    "de": "Markierungen, Notizen, Wörter",
+    "es": "Resaltados, notas, palabras",
+    "fr": "Surlignages, notes, mots",
+    "pt-BR": "Destaques, notas, palavras"
    },
    "file": {
     "ru": "v/notes-ru-phone.mp4",
     "en": "v/notes-en-phone.mp4",
-    "he": "v/notes-he-phone.mp4"
+    "he": "v/notes-he-phone.mp4",
+    "uk": "v/notes-uk-phone.mp4",
+    "de": "v/notes-de-phone.mp4",
+    "es": "v/notes-es-phone.mp4",
+    "fr": "v/notes-fr-phone.mp4",
+    "pt-BR": "v/notes-pt-BR-phone.mp4"
    },
    "cover": {
     "ru": "v/notes-ru-phone.jpg",
     "en": "v/notes-en-phone.jpg",
-    "he": "v/notes-he-phone.jpg"
+    "he": "v/notes-he-phone.jpg",
+    "uk": "v/notes-uk-phone.jpg",
+    "de": "v/notes-de-phone.jpg",
+    "es": "v/notes-es-phone.jpg",
+    "fr": "v/notes-fr-phone.jpg",
+    "pt-BR": "v/notes-pt-BR-phone.jpg"
    },
    "seconds": {
     "ru": 43,
     "en": 42,
-    "he": 40
+    "he": 40,
+    "uk": 46,
+    "de": 44,
+    "es": 46,
+    "fr": 42,
+    "pt-BR": 46
    }
   },
   {
@@ -222,19 +402,35 @@
    "device": "phone",
    "title": {
     "ru": "Помощь AI",
-    "en": "AI help"
+    "en": "AI help",
+    "de": "KI-Hilfe",
+    "es": "Ayuda de IA",
+    "fr": "Aide de l’IA",
+    "pt-BR": "Ajuda da IA"
    },
    "file": {
     "ru": "v/ai-ru-phone.mp4",
-    "en": "v/ai-en-phone.mp4"
+    "en": "v/ai-en-phone.mp4",
+    "de": "v/ai-de-phone.mp4",
+    "es": "v/ai-es-phone.mp4",
+    "fr": "v/ai-fr-phone.mp4",
+    "pt-BR": "v/ai-pt-BR-phone.mp4"
    },
    "cover": {
     "ru": "v/ai-ru-phone.jpg",
-    "en": "v/ai-en-phone.jpg"
+    "en": "v/ai-en-phone.jpg",
+    "de": "v/ai-de-phone.jpg",
+    "es": "v/ai-es-phone.jpg",
+    "fr": "v/ai-fr-phone.jpg",
+    "pt-BR": "v/ai-pt-BR-phone.jpg"
    },
    "seconds": {
     "ru": 39,
-    "en": 41
+    "en": 41,
+    "de": 40,
+    "es": 41,
+    "fr": 36,
+    "pt-BR": 44
    }
   },
   {
@@ -243,22 +439,42 @@
    "title": {
     "ru": "Новинки и что почитать",
     "en": "New books and what to read",
-    "he": "ספרים חדשים ומה לקרוא"
+    "he": "ספרים חדשים ומה לקרוא",
+    "uk": "Новинки й що почитати",
+    "de": "Neue Bücher und Lesetipps",
+    "es": "Novedades y qué leer",
+    "fr": "Nouveautés et que lire",
+    "pt-BR": "Lançamentos e o que ler"
    },
    "file": {
     "ru": "v/discover-ru-phone.mp4",
     "en": "v/discover-en-phone.mp4",
-    "he": "v/discover-he-phone.mp4"
+    "he": "v/discover-he-phone.mp4",
+    "uk": "v/discover-uk-phone.mp4",
+    "de": "v/discover-de-phone.mp4",
+    "es": "v/discover-es-phone.mp4",
+    "fr": "v/discover-fr-phone.mp4",
+    "pt-BR": "v/discover-pt-BR-phone.mp4"
    },
    "cover": {
     "ru": "v/discover-ru-phone.jpg",
     "en": "v/discover-en-phone.jpg",
-    "he": "v/discover-he-phone.jpg"
+    "he": "v/discover-he-phone.jpg",
+    "uk": "v/discover-uk-phone.jpg",
+    "de": "v/discover-de-phone.jpg",
+    "es": "v/discover-es-phone.jpg",
+    "fr": "v/discover-fr-phone.jpg",
+    "pt-BR": "v/discover-pt-BR-phone.jpg"
    },
    "seconds": {
     "ru": 41,
     "en": 42,
-    "he": 41
+    "he": 41,
+    "uk": 47,
+    "de": 43,
+    "es": 44,
+    "fr": 40,
+    "pt-BR": 47
    }
   },
   {
@@ -267,22 +483,42 @@
    "title": {
     "ru": "Wiseshelf на Mac",
     "en": "Wiseshelf on the Mac",
-    "he": "Wiseshelf ב-Mac"
+    "he": "Wiseshelf ב-Mac",
+    "uk": "Wiseshelf на Mac",
+    "de": "Wiseshelf auf dem Mac",
+    "es": "Wiseshelf en el Mac",
+    "fr": "Wiseshelf sur Mac",
+    "pt-BR": "Wiseshelf no Mac"
    },
    "file": {
     "ru": "v/mac-ru-mac.mp4",
     "en": "v/mac-en-mac.mp4",
-    "he": "v/mac-he-mac.mp4"
+    "he": "v/mac-he-mac.mp4",
+    "uk": "v/mac-uk-mac.mp4",
+    "de": "v/mac-de-mac.mp4",
+    "es": "v/mac-es-mac.mp4",
+    "fr": "v/mac-fr-mac.mp4",
+    "pt-BR": "v/mac-pt-BR-mac.mp4"
    },
    "cover": {
     "ru": "v/mac-ru-mac.jpg",
     "en": "v/mac-en-mac.jpg",
-    "he": "v/mac-he-mac.jpg"
+    "he": "v/mac-he-mac.jpg",
+    "uk": "v/mac-uk-mac.jpg",
+    "de": "v/mac-de-mac.jpg",
+    "es": "v/mac-es-mac.jpg",
+    "fr": "v/mac-fr-mac.jpg",
+    "pt-BR": "v/mac-pt-BR-mac.jpg"
    },
    "seconds": {
     "ru": 40,
     "en": 42,
-    "he": 41
+    "he": 41,
+    "uk": 45,
+    "de": 44,
+    "es": 45,
+    "fr": 42,
+    "pt-BR": 45
    }
   },
   {
@@ -291,22 +527,42 @@
    "title": {
     "ru": "Wiseshelf на Apple TV",
     "en": "Wiseshelf on Apple TV",
-    "he": "Wiseshelf ב-Apple TV"
+    "he": "Wiseshelf ב-Apple TV",
+    "uk": "Wiseshelf на Apple TV",
+    "de": "Wiseshelf auf Apple TV",
+    "es": "Wiseshelf en Apple TV",
+    "fr": "Wiseshelf sur Apple TV",
+    "pt-BR": "Wiseshelf na Apple TV"
    },
    "file": {
     "ru": "v/tv-ru-tv.mp4",
     "en": "v/tv-en-tv.mp4",
-    "he": "v/tv-he-tv.mp4"
+    "he": "v/tv-he-tv.mp4",
+    "uk": "v/tv-uk-tv.mp4",
+    "de": "v/tv-de-tv.mp4",
+    "es": "v/tv-es-tv.mp4",
+    "fr": "v/tv-fr-tv.mp4",
+    "pt-BR": "v/tv-pt-BR-tv.mp4"
    },
    "cover": {
     "ru": "v/tv-ru-tv.jpg",
     "en": "v/tv-en-tv.jpg",
-    "he": "v/tv-he-tv.jpg"
+    "he": "v/tv-he-tv.jpg",
+    "uk": "v/tv-uk-tv.jpg",
+    "de": "v/tv-de-tv.jpg",
+    "es": "v/tv-es-tv.jpg",
+    "fr": "v/tv-fr-tv.jpg",
+    "pt-BR": "v/tv-pt-BR-tv.jpg"
    },
    "seconds": {
     "ru": 38,
     "en": 38,
-    "he": 38
+    "he": 38,
+    "uk": 42,
+    "de": 40,
+    "es": 41,
+    "fr": 37,
+    "pt-BR": 42
    }
   }
  ]
