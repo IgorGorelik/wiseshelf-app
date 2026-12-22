@@ -1,5 +1,5 @@
 {
- "version": 29949573,
+ "version": 29965759,
  "chapters": [
   {
    "id": "guests",
@@ -563,6 +563,50 @@
     "es": 41,
     "fr": 37,
     "pt-BR": 42
+   }
+  },
+  {
+   "id": "audio",
+   "device": "phone",
+   "title": {
+    "ru": "Аудиокниги",
+    "en": "Audiobooks",
+    "he": "ספרי שמע",
+    "uk": "Аудіокниги",
+    "de": "Hörbücher",
+    "es": "Audiolibros",
+    "fr": "Livres audio",
+    "pt-BR": "Audiolivros"
+   },
+   "file": {
+    "ru": "v/audio-ru-phone.mp4",
+    "en": "v/audio-en-phone.mp4",
+    "he": "v/audio-he-phone.mp4",
+    "uk": "v/audio-uk-phone.mp4",
+    "de": "v/audio-de-phone.mp4",
+    "es": "v/audio-es-phone.mp4",
+    "fr": "v/audio-fr-phone.mp4",
+    "pt-BR": "v/audio-pt-BR-phone.mp4"
+   },
+   "cover": {
+    "ru": "v/audio-ru-phone.jpg",
+    "en": "v/audio-en-phone.jpg",
+    "he": "v/audio-he-phone.jpg",
+    "uk": "v/audio-uk-phone.jpg",
+    "de": "v/audio-de-phone.jpg",
+    "es": "v/audio-es-phone.jpg",
+    "fr": "v/audio-fr-phone.jpg",
+    "pt-BR": "v/audio-pt-BR-phone.jpg"
+   },
+   "seconds": {
+    "ru": 56,
+    "en": 57,
+    "he": 56,
+    "uk": 60,
+    "de": 59,
+    "es": 59,
+    "fr": 57,
+    "pt-BR": 59
    }
   }
  ]
