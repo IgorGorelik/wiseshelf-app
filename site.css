@@ -394,3 +394,6 @@ dialog.big { border: 0; padding: 0; background: none; max-width: 94vw; max-heigh
 [data-mark]::after { content: attr(data-mark); flex: none; padding: 2px 10px; border-radius: 99px; background: #E9C46A; color: #131A2C; font: 600 .85rem/1.5 var(--sans, inherit); font-family: inherit; letter-spacing: 0; white-space: nowrap; }
 :is(.vcover b, .chap h2)[data-mark]::after { font-family: system-ui, sans-serif; } .app [data-mark]::after { display: none; }
 .film .len { white-space: nowrap; }
+/* The page is in a language the app will have soon */
+.applang { margin: 0; background: var(--ink); color: var(--sheet); font-size: 1rem; } .app .applang { display: none; }
+.applang .wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 18px; padding-block: 11px; text-align: center; }
