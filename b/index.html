@@ -9,25 +9,13 @@
 <meta property="og:image" content="https://igorgorelik.github.io/wiseshelf-app/icon.png">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../site.css">
-<style>
-.book { margin: 28px 0 18px; }
-.book h1 { margin: 0 0 6px; }
-.book p { margin: 2px 0; color: var(--muted, #777); }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
-.actions a { padding: 10px 18px; border-radius: 10px; text-decoration: none; border: 1px solid currentColor; }
-.actions a.primary { background: #B8862B; color: #fff; border-color: #B8862B; }
-</style>
 </head>
 <body>
-<main>
-<div class="hero"><img src="../icon.png" alt=""><div><h1>Wiseshelf</h1></div></div>
-<div class="book"><h1 id="title"></h1><p id="authors"></p><p id="series"></p><p id="quote" dir="auto"></p></div>
+<main class="wrap nf"><p><img src="../icon.png" alt="Wiseshelf" width="96" height="96" style="margin:auto;border-radius:22px"></p>
+<h1 id="title"></h1><p id="authors"></p><p id="series"></p><p id="quote" dir="auto" style="font-style:italic"></p>
 <p id="note"></p>
-<div class="actions">
-<a id="open" class="primary" href="wiseshelf://b"></a>
-<a id="store" href="https://apps.apple.com/app/id6839116856"></a>
-</div>
-<p id="hint" class="note"></p>
+<p class="act" style="justify-content:center"><a id="open" class="pill big" href="wiseshelf://b"></a><a id="store" href="https://apps.apple.com/app/id6839116856"></a></p>
+<p id="hint"></p>
 </main>
 <script>
 // The book's marks are after "#": they never reach the server. Book links: docs/book-links.md in the app's repository.
@@ -52,12 +40,61 @@ const T = {
         note: "שלחו לך קישור לספר הזה. אם Wiseshelf מותקנת אצלך, הספר ייפתח מהתיקיות שלך.",
         open: "פתיחה ב-Wiseshelf", store: "Wiseshelf ב-App Store",
         hint: "בקישור אין קובץ של ספר: הספר ייפתח אם הוא נמצא בתיקיית הספרים שלך או בתיקייה ששיתפו איתך.",
-        bad: "הקישור לספר אינו שלם." }
+        bad: "הקישור לספר אינו שלם." },
+  uk: { author: "Вам надіслали посилання на автора. Якщо у вас є Wiseshelf, вона покаже його книжки у ваших папках.",
+        series: "Вам надіслали посилання на серію. Якщо у вас є Wiseshelf, вона покаже її книжки у ваших папках.",
+        place: "Вам надіслали посилання на місце в цій книжці. Якщо у вас є Wiseshelf, ваш примірник відкриється там само.",
+        note: "Вам надіслали посилання на цю книжку. Якщо у вас є Wiseshelf, книжка відкриється у ваших папках.",
+        open: "Відкрити у Wiseshelf", store: "Wiseshelf в App Store",
+        hint: "Файлу книжки в посиланні немає: вона відкриється, якщо є у вашій папці з книжками або в папці, до якої вам надали доступ.",
+        bad: "Посилання на книжку неповне." },
+  de: { author: "Jemand hat dir einen Link zu dieser Person geschickt, die Bücher schreibt. Wenn du Wiseshelf hast, zeigt es dir die Bücher in deinen Ordnern.",
+        series: "Jemand hat dir einen Link zu dieser Reihe geschickt. Wenn du Wiseshelf hast, zeigt es dir ihre Bücher in deinen Ordnern.",
+        place: "Jemand hat dir einen Link zu einer Stelle in diesem Buch geschickt. Wenn du Wiseshelf hast, öffnet sich dein Exemplar genau dort.",
+        note: "Jemand hat dir einen Link zu diesem Buch geschickt. Wenn du Wiseshelf hast, öffnet es das Buch aus deinen Ordnern.",
+        open: "In Wiseshelf öffnen", store: "Wiseshelf im App Store",
+        hint: "Der Link enthält keine Buchdatei: Das Buch öffnet sich, wenn es in deinem Bücherordner oder in einem mit dir geteilten Ordner liegt.",
+        bad: "Dieser Link zu einem Buch ist unvollständig." },
+  es: { author: "Te han enviado un enlace a este autor. Si tienes Wiseshelf, te mostrará sus libros en tus carpetas.",
+        series: "Te han enviado un enlace a esta serie. Si tienes Wiseshelf, te mostrará sus libros en tus carpetas.",
+        place: "Te han enviado un enlace a un punto de este libro. Si tienes Wiseshelf, tu ejemplar se abrirá ahí.",
+        note: "Te han enviado un enlace a este libro. Si tienes Wiseshelf, lo abrirá desde tus carpetas.",
+        open: "Abrir en Wiseshelf", store: "Wiseshelf en el App Store",
+        hint: "El enlace no lleva el archivo del libro: se abre si está en tu carpeta de libros o en una carpeta compartida contigo.",
+        bad: "Este enlace a un libro está incompleto." },
+  fr: { author: "On vous a envoyé un lien vers cet auteur. Si vous avez Wiseshelf, ses livres s’afficheront depuis vos dossiers.",
+        series: "On vous a envoyé un lien vers cette série. Si vous avez Wiseshelf, ses livres s’afficheront depuis vos dossiers.",
+        place: "On vous a envoyé un lien vers un passage de ce livre. Si vous avez Wiseshelf, votre exemplaire s’ouvrira à cet endroit.",
+        note: "On vous a envoyé un lien vers ce livre. Si vous avez Wiseshelf, il s’ouvrira depuis vos dossiers.",
+        open: "Ouvrir dans Wiseshelf", store: "Wiseshelf dans l’App Store",
+        hint: "Le lien ne contient pas le fichier du livre : il s’ouvre s’il se trouve dans votre dossier de livres ou dans un dossier partagé avec vous.",
+        bad: "Ce lien vers un livre est incomplet." },
+  pt: { author: "Enviaram a você um link para este autor. Se você tem o Wiseshelf, ele mostra os livros nas suas pastas.",
+        series: "Enviaram a você um link para esta série. Se você tem o Wiseshelf, ele mostra os livros nas suas pastas.",
+        place: "Enviaram a você um link para um trecho deste livro. Se você tem o Wiseshelf, o seu exemplar abre ali.",
+        note: "Enviaram a você um link para este livro. Se você tem o Wiseshelf, ele abre o livro das suas pastas.",
+        open: "Abrir no Wiseshelf", store: "Wiseshelf na App Store",
+        hint: "O link não leva o arquivo do livro: ele abre se estiver na sua pasta de livros ou em uma pasta compartilhada com você.",
+        bad: "Este link para um livro está incompleto." },
+  ar: { author: "أرسل إليك أحدهم رابطًا إلى هذا المؤلف. إذا كان Wiseshelf لديك، فسيعرض كتبه في مجلداتك.",
+        series: "أرسل إليك أحدهم رابطًا إلى هذه السلسلة. إذا كان Wiseshelf لديك، فسيعرض كتبها في مجلداتك.",
+        place: "أرسل إليك أحدهم رابطًا إلى موضع في هذا الكتاب. إذا كان Wiseshelf لديك، فستُفتح نسختك هناك.",
+        note: "أرسل إليك أحدهم رابطًا إلى هذا الكتاب. إذا كان Wiseshelf لديك، فسيفتح الكتاب من مجلداتك.",
+        open: "الفتح في Wiseshelf", store: "Wiseshelf على App Store",
+        hint: "لا يحمل الرابط ملف الكتاب: يُفتح الكتاب إذا كان في مجلد كتبك أو في مجلد مشترَك معك.",
+        bad: "رابط الكتاب هذا غير مكتمل." },
+  tr: { author: "Size bu yazarın bağlantısı gönderildi. Wiseshelf varsa klasörlerinizdeki kitaplarını gösterir.",
+        series: "Size bu serinin bağlantısı gönderildi. Wiseshelf varsa klasörlerinizdeki kitaplarını gösterir.",
+        place: "Size bu kitaptaki bir yerin bağlantısı gönderildi. Wiseshelf varsa sizdeki kitap orada açılır.",
+        note: "Size bu kitabın bağlantısı gönderildi. Wiseshelf varsa kitabı kendi klasörlerinizden açar.",
+        open: "Wiseshelf’te aç", store: "App Store’da Wiseshelf",
+        hint: "Bağlantıda kitap dosyası yoktur: kitap, kitap klasörünüzde veya sizinle paylaşılan bir klasördeyse açılır.",
+        bad: "Bu kitap bağlantısı eksik." }
 };
-const lang = (navigator.language || "en").slice(0, 2);
-const t = T[lang] || T.en;
-document.documentElement.lang = T[lang] ? lang : "en";
-if (lang === "he") document.documentElement.dir = "rtl";
+const wanted = (navigator.language || "en").slice(0, 2).replace("iw", "he");
+const lang = T[wanted] ? wanted : "en", t = T[lang];
+document.documentElement.lang = lang;
+if (lang === "he" || lang === "ar") document.documentElement.dir = "rtl";
 const frag = location.hash.slice(1);
 let book = null;
 try {

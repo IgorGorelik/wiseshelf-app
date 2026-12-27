@@ -1,0 +1,198 @@
+{
+ "format": "learn/1",
+ "build": 1,
+ "films": [],
+ "film": {},
+ "chapters": [
+  {
+   "id": "meet",
+   "title": {
+    "en": "Meet Wiseshelf",
+    "ru": "Знакомство",
+    "he": "היכרות",
+    "uk": "Знайомство",
+    "de": "Erste Schritte",
+    "es": "Primeros pasos",
+    "fr": "Premiers pas",
+    "pt-BR": "Primeiros passos"
+   },
+   "sections": [
+    "start"
+   ],
+   "seconds": {},
+   "start": {}
+  },
+  {
+   "id": "folder",
+   "title": {
+    "en": "Your Books",
+    "ru": "Твои книги",
+    "he": "הספרים שלכם",
+    "uk": "Твої книжки",
+    "de": "Deine Bücher",
+    "es": "Tus libros",
+    "fr": "Vos livres",
+    "pt-BR": "Seus livros"
+   },
+   "sections": [
+    "catalog",
+    "complete-catalog"
+   ],
+   "seconds": {},
+   "start": {}
+  },
+  {
+   "id": "page",
+   "title": {
+    "en": "Your Page",
+    "ru": "Твоя страница",
+    "he": "העמוד שלכם",
+    "uk": "Твоя сторінка",
+    "de": "Deine Seite",
+    "es": "Tu página",
+    "fr": "Votre page",
+    "pt-BR": "Sua página"
+   },
+   "sections": [
+    "reading-settings",
+    "reading"
+   ],
+   "seconds": {},
+   "start": {}
+  },
+  {
+   "id": "keep",
+   "title": {
+    "en": "Keep What Matters",
+    "ru": "Сохрани важное",
+    "he": "לשמור את מה שחשוב",
+    "uk": "Збережи важливе",
+    "de": "Wichtiges behalten",
+    "es": "Guarda lo importante",
+    "fr": "Garder l’essentiel",
+    "pt-BR": "Guarde o que importa"
+   },
+   "sections": [
+    "highlights",
+    "words"
+   ],
+   "seconds": {},
+   "start": {}
+  },
+  {
+   "id": "story",
+   "title": {
+    "en": "Who Was That Again?",
+    "ru": "А это кто?",
+    "uk": "А це хто?",
+    "de": "Wer war das noch mal?",
+    "es": "¿Y este quién era?",
+    "fr": "C’est qui, déjà ?",
+    "pt-BR": "Quem era mesmo?"
+   },
+   "sections": [
+    "ai"
+   ],
+   "seconds": {},
+   "start": {},
+   "without": [
+    "he"
+   ]
+  },
+  {
+   "id": "listen",
+   "title": {
+    "en": "Read It, or Hear It",
+    "ru": "Читай или слушай",
+    "he": "לקרוא או להאזין",
+    "uk": "Читай або слухай",
+    "de": "Lesen oder hören",
+    "es": "Leer o escuchar",
+    "fr": "Lire ou écouter",
+    "pt-BR": "Ler ou ouvir"
+   },
+   "sections": [
+    "audiobooks",
+    "read-and-listen"
+   ],
+   "seconds": {},
+   "start": {}
+  },
+  {
+   "id": "shelf",
+   "title": {
+    "en": "What to Read Next",
+    "ru": "Что читать дальше",
+    "he": "מה לקרוא הלאה",
+    "uk": "Що читати далі",
+    "de": "Was als Nächstes?",
+    "es": "Qué leer después",
+    "fr": "Que lire ensuite",
+    "pt-BR": "O que ler depois"
+   },
+   "sections": [
+    "missing",
+    "new-books",
+    "links"
+   ],
+   "seconds": {},
+   "start": {}
+  },
+  {
+   "id": "family",
+   "title": {
+    "en": "Read Together",
+    "ru": "Читаем вместе",
+    "he": "קוראים יחד",
+    "uk": "Читаємо разом",
+    "de": "Gemeinsam lesen",
+    "es": "Leer juntos",
+    "fr": "Lire ensemble",
+    "pt-BR": "Ler juntos"
+   },
+   "sections": [
+    "guests",
+    "links"
+   ],
+   "seconds": {},
+   "start": {}
+  },
+  {
+   "id": "screens",
+   "title": {
+    "en": "On Every Screen",
+    "ru": "На всех экранах",
+    "he": "בכל המסכים",
+    "uk": "На всіх екранах",
+    "de": "Auf jedem Bildschirm",
+    "es": "En todas las pantallas",
+    "fr": "Sur tous les écrans",
+    "pt-BR": "Em todas as telas"
+   },
+   "sections": [
+    "sync",
+    "place"
+   ],
+   "seconds": {},
+   "start": {}
+  },
+  {
+   "id": "end",
+   "title": {
+    "en": "The Last Page",
+    "ru": "Последняя страница",
+    "he": "העמוד האחרון",
+    "uk": "Остання сторінка",
+    "de": "Die letzte Seite",
+    "es": "La última página",
+    "fr": "La dernière page",
+    "pt-BR": "A última página"
+   },
+   "sections": [
+    "library"
+   ],
+   "seconds": {},
+   "start": {}
+  }
+ ]
+}
