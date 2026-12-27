@@ -14,7 +14,9 @@
     "de": "Erste Schritte",
     "es": "Primeros pasos",
     "fr": "Premiers pas",
-    "pt-BR": "Primeiros passos"
+    "pt-BR": "Primeiros passos",
+    "ar": "التعرّف على Wiseshelf",
+    "tr": "İlk Adımlar"
    },
    "sections": [
     "start"
@@ -32,7 +34,9 @@
     "de": "Deine Bücher",
     "es": "Tus libros",
     "fr": "Vos livres",
-    "pt-BR": "Seus livros"
+    "pt-BR": "Seus livros",
+    "ar": "كتبك",
+    "tr": "Kitaplarınız"
    },
    "sections": [
     "catalog",
@@ -51,7 +55,9 @@
     "de": "Deine Seite",
     "es": "Tu página",
     "fr": "Votre page",
-    "pt-BR": "Sua página"
+    "pt-BR": "Sua página",
+    "ar": "صفحتك",
+    "tr": "Sayfanız"
    },
    "sections": [
     "reading-settings",
@@ -70,7 +76,9 @@
     "de": "Wichtiges behalten",
     "es": "Guarda lo importante",
     "fr": "Garder l’essentiel",
-    "pt-BR": "Guarde o que importa"
+    "pt-BR": "Guarde o que importa",
+    "ar": "احتفظ بما يهمك",
+    "tr": "Önemli Olanı Saklayın"
    },
    "sections": [
     "highlights",
@@ -88,7 +96,9 @@
     "de": "Wer war das noch mal?",
     "es": "¿Y este quién era?",
     "fr": "C’est qui, déjà ?",
-    "pt-BR": "Quem era mesmo?"
+    "pt-BR": "Quem era mesmo?",
+    "ar": "من كان هذا؟",
+    "tr": "Bu Kimdi?"
    },
    "sections": [
     "ai"
@@ -109,7 +119,9 @@
     "de": "Lesen oder hören",
     "es": "Leer o escuchar",
     "fr": "Lire ou écouter",
-    "pt-BR": "Ler ou ouvir"
+    "pt-BR": "Ler ou ouvir",
+    "ar": "اقرأ أو استمع",
+    "tr": "Okuyun ya da Dinleyin"
    },
    "sections": [
     "audiobooks",
@@ -128,7 +140,9 @@
     "de": "Was als Nächstes?",
     "es": "Qué leer después",
     "fr": "Que lire ensuite",
-    "pt-BR": "O que ler depois"
+    "pt-BR": "O que ler depois",
+    "ar": "ماذا تقرأ بعد ذلك",
+    "tr": "Sırada Ne Var?"
    },
    "sections": [
     "missing",
@@ -148,7 +162,9 @@
     "de": "Gemeinsam lesen",
     "es": "Leer juntos",
     "fr": "Lire ensemble",
-    "pt-BR": "Ler juntos"
+    "pt-BR": "Ler juntos",
+    "ar": "القراءة معًا",
+    "tr": "Birlikte Okuyalım"
    },
    "sections": [
     "guests",
@@ -167,7 +183,9 @@
     "de": "Auf jedem Bildschirm",
     "es": "En todas las pantallas",
     "fr": "Sur tous les écrans",
-    "pt-BR": "Em todas as telas"
+    "pt-BR": "Em todas as telas",
+    "ar": "على كل الشاشات",
+    "tr": "Bütün Ekranlarda"
    },
    "sections": [
     "sync",
@@ -186,7 +204,9 @@
     "de": "Die letzte Seite",
     "es": "La última página",
     "fr": "La dernière page",
-    "pt-BR": "A última página"
+    "pt-BR": "A última página",
+    "ar": "الصفحة الأخيرة",
+    "tr": "Son Sayfa"
    },
    "sections": [
     "library"
