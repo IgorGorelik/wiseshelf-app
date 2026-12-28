@@ -397,3 +397,8 @@ dialog.big { border: 0; padding: 0; background: none; max-width: 94vw; max-heigh
 /* The page is in a language the app will have soon */
 .applang { margin: 0; background: var(--ink); color: var(--sheet); font-size: 1rem; } .app .applang { display: none; }
 .applang .wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 18px; padding-block: 11px; text-align: center; }
+
+/* The Android file beside the App Store: each device sees its own, any other computer both (build.py, APK). */
+.on-apple [data-for=droid], .on-droid [data-for=apple], html:not(.on-droid) :is(.top, .steps) [data-for=droid] { display: none !important; }
+.plain .wide { max-width: 40em; } #android .act { margin-block: 22px 34px; }
+.facts[data-for=droid] a { color: inherit; } #android .facts { color: var(--soft); }

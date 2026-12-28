@@ -25,6 +25,7 @@
 <link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
 <link rel="preload" href="../fonts/Literata-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
+<script>{const u=navigator.userAgent,w=/Android/i.test(u)?'droid':/iPhone|iPad|iPod|Macintosh/.test(u)?'apple':'any';document.documentElement.classList.add('on-'+w)}</script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/wiseshelf-app/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="">
@@ -35,7 +36,7 @@
 <nav><a href="../ar/guide.html">الدليل</a><a href="../ar/videos.html">الفيديوهات</a><a href="../ar/news.html">الجديد</a><a href="../ar/support.html">الدعم</a></nav>
 <button class="ghost" type="button" popovertarget="langs" aria-label="اللغة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg><span class="word">العربية</span></button>
 <button class="ghost burger" type="button" popovertarget="menu" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="pill" href="https://apps.apple.com/app/id6839116856">تنزيل</a>
+<a class="pill" data-for="apple" href="https://apps.apple.com/app/id6839116856">تنزيل</a><a class="pill" data-for="droid" href="https://github.com/IgorGorelik/wiseshelf-app/releases/latest/download/Wiseshelf.apk">تنزيل</a>
 </div></header>
 <p class="applang"><span class="wrap"><span data-mark="قريبًا">تطبيق Wiseshelf باللغة العربية</span> <span>التطبيق متاح اليوم بالإنجليزية وسبع لغات أخرى.</span></span></p>
 <div id="langs" popover><a href="../privacy.html" lang="en" hreflang="en" dir="ltr" data-say="Read this in English">English</a><a href="../ru/privacy.html" lang="ru" hreflang="ru" dir="ltr" data-say="Читать по-русски">Русский</a><a href="../he/privacy.html" lang="he" hreflang="he" dir="rtl" data-say="לקריאה בעברית">עברית</a><a href="../uk/privacy.html" lang="uk" hreflang="uk" dir="ltr" data-say="Читати українською">Українська</a><a href="../de/privacy.html" lang="de" hreflang="de" dir="ltr" data-say="Auf Deutsch lesen">Deutsch</a><a href="../es/privacy.html" lang="es" hreflang="es" dir="ltr" data-say="Leer en español">Español</a><a href="../fr/privacy.html" lang="fr" hreflang="fr" dir="ltr" data-say="Lire en français">Français</a><a href="../pt-BR/privacy.html" lang="pt-BR" hreflang="pt-BR" dir="ltr" data-say="Ler em português">Português</a><a href="../ar/privacy.html" lang="ar" hreflang="ar" dir="rtl" data-say="اقرأ بالعربية" aria-current=true>العربية</a><a href="../tr/privacy.html" lang="tr" hreflang="tr" dir="ltr" data-say="Türkçe oku">Türkçe</a></div>
@@ -67,7 +68,7 @@
 <h2 id="s5">الأطفال</h2>
 <p>التطبيق غير موجّه إلى الأطفال ولا يجمع عن علم معلومات من أي شخص.</p>
 <h2 id="s6">التغييرات والتواصل</h2>
-<p>تُنشر التغييرات في هذه السياسة على هذه الصفحة. للأسئلة: <a href="https://github.com/IgorGorelik/wiseshelf-app/issues">GitHub Issues</a>.</p></div></div></div>
+<p>تُنشر التغييرات في هذه السياسة على هذه الصفحة. للأسئلة: <a href="https://github.com/IgorGorelik/wiseshelf-app/issues">GitHub Issues</a>.</p><section data-for="droid"><h2>Android</h2><p>تُحفظ كتبك ومواضع قراءتك وملاحظاتك وإحصاءاتك وإعداداتك على جهازك، ولا يُستخدم iCloud. وإذا كان النسخ الاحتياطي مفعّلًا في إعدادات Android فقد يحتفظ النظام بنسخة من بيانات التطبيق في حسابك على Google وفق شروط Google.</p><p>إذا ربطت الجهاز مع Wiseshelf على Mac، انتقلت الكتب وبيانات القراءة بينهما مباشرةً عبر شبكتك المحلية.</p><p>تذهب طلبات المعلومات عن الكتب والمؤلفين والكلمات وتسجيلات LibriVox إلى المواقع نفسها المذكورة أعلاه. وإذا فتحت كتالوجًا على الإنترنت، اتصل التطبيق بموقع ذلك الكتالوج. أما خيار «ترجمة» فيمرّر النص المحدد إلى تطبيق الترجمة الذي تختاره. وإن لم يوجد تطبيق كهذا على الجهاز، فُتح النص في «ترجمة Google» في المتصفح.</p><p>يشترط Android إذن الميكروفون لأي تعرّف على الكلام. ولا يستخدمه Wiseshelf إلا لمطابقة التسجيل مع نص الكتاب على الجهاز نفسه، ولا يشغّل الميكروفون أبدًا. ولا يقرأ التقويم إلا إذا فعّلت تنبيه الساعة إلى الأحداث، ولا يغيّر فيه شيئًا.</p></section></div></div></div>
 </main>
 <footer><div class="wrap"><nav><a href="../ar/guide.html">الدليل</a><a href="../ar/videos.html">الفيديوهات</a><a href="../ar/news.html">الجديد</a><a href="../ar/support.html">الدعم</a><a href="../ar/privacy.html">الخصوصية</a></nav>
 <p>© 2026 Igor Gorelik</p><p>Apple وiPhone وiPad وMac وApple TV وCarPlay وApp Store علامات تجارية لشركة Apple Inc.</p></div></footer>
