@@ -1,4 +1,4 @@
-/* FestiveKit for the web, version 0.1.120. Built by web/build.py from web/src/festive.js; do not edit this copy.
+/* FestiveKit for the web, version 0.1.127. Built by web/build.py from web/src/festive.js; do not edit this copy.
    const f = Festive.start({ language: 'ru', hero, garland: true, caps: '.spine' }); — see web/README.md. */
 globalThis.Festive = (() => {
 'use strict';
@@ -483,5 +483,5 @@ tap,
 stop: hide,
 };
 }
-return { version: '0.1.120', start, resolve, country, answers: ANSWERS };
+return { version: '0.1.127', start, resolve, country, answers: ANSWERS };
 })();
