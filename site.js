@@ -280,7 +280,7 @@
   // The holidays of the reader's language and country, from FestiveKit; nothing at all on an ordinary day.
   if (window.Festive && $('.shelfhero .hold')) {
     const q = new URLSearchParams(location.search);  // ?holiday=hanukkah to look at one
-    const fest = Festive.start({ hero: $('.shelfhero .hold'), caps: '.spine', words: 'h1, .pitch p', dark: true, page: 'main > :not(.shelfhero) > :is(.wrap, .hold, .apprail), footer > .wrap', holiday: q.get('holiday') || undefined });
+    const fest = Festive.start({ hero: $('.shelfhero .hold'), caps: '.spine', standing: '.books .guest', words: 'h1, .pitch p', dark: true, page: 'main > :not(.shelfhero) > :is(.wrap, .hold, .apprail), footer > .wrap', holiday: q.get('holiday') || undefined });
     if (fest.holiday) {
       $('.reader')?.addEventListener('pointerdown', e => e.stopPropagation());  // a tap there turns the page, no snowball
       const keys = [$('.top .ghost'), null].map(before => {

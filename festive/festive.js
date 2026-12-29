@@ -1,4 +1,4 @@
-/* FestiveKit for the web, version 0.1.129. Built by web/build.py from web/src/festive.js; do not edit this copy.
+/* FestiveKit for the web, version 0.1.130. Built by web/build.py from web/src/festive.js; do not edit this copy.
    const f = Festive.start({ language: 'ru', hero, garland: true, caps: '.spine' }); — see web/README.md. */
 globalThis.Festive = (() => {
 'use strict';
@@ -102,18 +102,26 @@ snow: ['powder', 'snowball', 'swirl', 'roof'], confetti: ['popper', 'ribbons', '
 bat: ['flock', 'open', 'swirl'], star: ['open', 'ring', 'shooting'], light: ['scatter', 'ring', 'open'], heart: ['fountain', 'open', 'swirl'], seed: ['open', 'scatter', 'fountain'],
 petal: ['open', 'gust', 'swirl'], leaf: ['open', 'gust', 'swirl'], mimosa: ['open', 'gust', 'swirl'],
 };
-const TWO = /^tap_(flake|crumb|puff|splat|lights|sparks)/;
+const STAND = {
+snowman: [44, 58, 110, 1, 1, 1, .8, 'hat'], tangerines: [34, 26, 66, .98, 1, .98, .86, 'hop'], clock: [40, 40, 92, .76, 1, 1, .8, 'swing'], gift: [30, 32, 78, 1.07, .96, 1, .84, 'hop'],
+candle: [30, 52, 100, .76, .83, .98, .72, 'melt'], menorah: [96, 64, 84, .88, .95, .94, 0, 'flash'], fanous: [84, 62, 84, .9, .99, .98, 0, 'flash'],
+tuBishvat: [44, 44, 84, .86, .83, .89, .84, 'grow'], valentine: [44, 44, 84, .95, .84, .95, .8, 'beat'], march8: [44, 44, 98, .89, 1, 1, .76, 'grow'], stPatrick: [44, 44, 88, .89, .94, 1, .8, 'spin'],
+purim: [44, 44, 88, 1.06, 1.05, 1, .72, 'spin'], easterWestern: [44, 44, 88, .58, 1, 1, .86, 'roll'], easterOrthodox: [44, 44, 88, .58, 1, 1, 0, 'roll'], pesach: [44, 44, 76, .94, .84, .93, .82, 'hop'],
+independenceDay: [44, 44, 100, .96, 1.02, 1, .42, 'wave'], roshHashana: [44, 44, 88, .8, .95, .98, .8, 'roll'], sukkot: [44, 44, 94, .59, 1, .94, .8, 'flash'], halloween: [44, 44, 82, .95, .94, .97, .8, 'bats'],
+};
+const SIZES = { snow: [5, 14], light: [16, 30], spark: [13, 26], star: [13, 24], heart: [17, 30], bat: [34, 50], petal: [15, 22], leaf: [16, 24], mimosa: [13, 20], clover: [16, 22], seed: [11, 17], confetti: [10, 14] };
+const TWO = /^(tap_(flake|crumb|puff|splat|lights|sparks)|stand_(snowman|hat|gift|clock)$)/;
 const KEY = 'festive';
 const kept = v => { try { if (v === undefined) return localStorage.getItem(KEY); localStorage.setItem(KEY, v); } catch { return null; } };
 const NOTHING = { holiday: null, event: null, level: 0, name: '', label: '', greeting: '', on: false, set() {}, toggle() {}, tap() {}, stop() {} };
 let above = null;
-function start({ language, hero, garland = true, caps, words = 'h1, h2, p', region, date, holiday, dark, page, over = true, base = HERE + 'img/' } = {}, layer) {
-const lang = language || document.documentElement.lang || 'en', now = date ?? new Date();
+function start({ language, hero, garland = true, caps, words = 'h1, h2, p', standing, region, date, holiday, dark, page, over = true, base = HERE + 'img/' } = {}, layer) {
+const lang = language || document.documentElement.lang || 'en', now = date ?? new Date(), place = region ?? country(lang);
 let found = null;
 if (holiday) {
 const e = D.events.find(e => e.id === holiday || e.package === holiday);
 if (e) found = { id: e.id, package: e.package, level: 2, suffix: e.strings ?? '' };
-} else found = resolve({ when: wall(now), lang, region: region ?? country(lang), dst: summer(now) }).events[0];
+} else found = resolve({ when: wall(now), lang, region: place, dst: summer(now) }).events[0];
 if (!(hero || page) || !found) return NOTHING;
 const bare = !hero;
 hero ??= document.createElement('div');
@@ -127,11 +135,11 @@ const pictures = {};
 const art = n => {
 if (pictures[n]) return pictures[n];
 const i = pictures[n] = new Image();
-i.decoding = 'async'; i.onload = () => { if (calmer.matches) still(); };
+i.decoding = 'async'; i.onload = () => { stale = true; if (calmer.matches) still(); };
 i.src = base + n + (TWO.test(n) || n.startsWith('garland') ? (night ? '_dark' : '') : '') + '.webp';
 return i;
 };
-let on = kept() !== '0', alive = false, seen = true, raf = 0, last = 0, t = 0, W = 0, H = 0, back, front, capped = [], undo = [];
+let on = kept() !== '0', alive = false, seen = true, raf = 0, last = 0, t = 0, W = 0, H = 0, back, front, capped = [], undo = [], stale = true;
 const sheet = (z, host = hero) => {
 const c = document.createElement('canvas');
 c.setAttribute('aria-hidden', 'true');
@@ -237,10 +245,11 @@ drift = Math.min(1, drift + dt * power / 6);
 } else drift = Math.max(0, drift - dt / 6);
 for (const p of bits) {
 p.age += dt;
-if (p.look === 'thrown') {
+if (p.look === 'thrown' || (p.at && !p.rain)) {
 const e = p.age / p.life;
 if (e >= 1) { p.dead = 1; continue; }
-p.x = p.sx + (p.tx - p.sx) * e; p.y = p.sy + (p.ty - p.sy) * e - 120 * Math.sin(e * Math.PI); p.s = 92 - 54 * e; p.a = e * 5;
+p.x = p.sx + (p.tx - p.sx) * e; p.y = p.sy + (p.ty - p.sy) * e - 120 * Math.sin(e * Math.PI); 
+if (p.look === 'thrown') { p.s = (p.big ?? 80) * (1.15 - .675 * e); p.a = e * 5; } else p.a += p.va * dt;
 continue;
 }
 if (p.orb) {
@@ -254,14 +263,17 @@ const d = Math.exp(-p.drag * dt);
 p.vx *= d; p.vy = p.vy * d + p.g * dt;
 p.x += (p.vx + (p.sway ? Math.sin(t * 2.4 + p.ph) * p.sway : 0)) * dt; p.y += p.vy * dt; p.a += p.va * dt;
 if (p.bounce && p.y > H - 16 && p.vy > 0) { p.y = H - 16; p.vy *= -.45; p.bounce--; }
+if (p.rain && p.y > p.at.top()) p.dead = 1;
 if (p.tr) { p.tr.push([p.x, p.y]); if (p.tr.length > 26) p.tr.shift(); }
 }
 for (const p of bits.filter(p => p.dead)) {
+if (p.at) { if (!p.rain) p.at.landed(p); continue; }
 splats.push({ x: p.tx, y: p.ty, age: 0, s: rnd(70, 100), a: rnd(0, TAU) });
 puff(p.tx, p.ty); puff(p.tx, p.ty);
 burst(p.tx, p.ty, 16, 250, () => ({ art: 'tap_crumb', s: rnd(4, 11), g: 380, drag: 1 }));
 }
-bits = bits.filter(p => !p.dead && p.age < p.life && p.y < H + 60 && (p.y > -90 || p.look === 'thrown'));
+bits = bits.filter(p => !p.dead && p.age < p.life && p.y < H + 60 && (p.y > -90 || p.look === 'thrown' || p.at));
+for (const s of stood) s.step(dt);
 for (const d of splats) d.age += dt;
 splats = splats.filter(d => d.age < 3.4);
 if (!storm && row && t - lastTap > 1.4) row = 0;
@@ -283,7 +295,7 @@ for (let k = 8; k >= 0; k--) g.quadraticCurveTo(...to(-1, WING[k][0], WING[k][1]
 g.fill(); g.restore();
 };
 const one = (g, p) => {
-const alpha = Math.max(0, Math.min(1, (p.life - p.age) / Math.min(.7, p.life * .5))) * (p.al ?? 1);
+const alpha = p.at && !p.rain ? 1 : Math.max(0, Math.min(1, (p.life - p.age) / Math.min(.7, p.life * .5))) * (p.al ?? 1);
 g.globalAlpha = alpha;
 switch (p.look) {
 case 'touch': g.globalAlpha = .3 * (1 - p.age / p.life); g.fillStyle = night ? '#fff' : '#223344'; g.beginPath(); g.arc(p.x, p.y, p.s * .5 * (.5 + p.age / p.life), 0, TAU); g.fill(); break;
@@ -303,7 +315,7 @@ g.beginPath(); g.moveTo(p.tr[i - 1][0] + was * 8, p.tr[i - 1][1]); g.lineTo(p.tr
 }
 break;
 case 'confetti': {
-const f = p.flat ? 1 : Math.cos(t * 7 + p.ph);
+const f = p.face ?? (p.flat ? 1 : Math.cos(t * 7 + p.ph));
 g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.scale(f, p.flat ?? 1);
 g.fillStyle = mix(p.c, f * .3 * !p.flat); g.fillRect(-p.s * .28, -p.s * .5, p.s * .56, p.s);
 g.fillStyle = '#ffffff40'; g.fillRect(-p.s * .28, -p.s * .5, p.s * .2, p.s); g.restore();
@@ -311,7 +323,7 @@ break;
 }
 case 'thrown': g.globalAlpha = 1; image(g, p.art, p.x, p.y, p.s, p.a); break;
 case 'puff': g.globalAlpha = alpha * .75; image(g, p.art, p.x, p.y, p.s * (1 + p.age * 1.4)); break;
-case 'coin': image(g, p.art, p.x, p.y, p.s, 0, Math.cos(t * 9 + p.ph)); break;
+case 'coin': image(g, p.art, p.x, p.y, p.s, 0, p.face ?? Math.cos(t * 9 + p.ph)); break;
 default:
 if (p.trail) { g.strokeStyle = '#e8b84a88'; g.lineWidth = 2.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * .13, p.y - p.vy * .13); g.stroke(); }
 if (p.flick) g.globalAlpha *= .72 + .28 * Math.sin(t * 9 + p.ph);
@@ -415,6 +427,7 @@ if (garland) wire(back);
 for (const p of bits) if (p.far) behind(p);
 for (const d of splats) { front.globalAlpha = Math.min(1, (3.4 - d.age) / 1.2); image(front, 'tap_splat', d.x, d.y + Math.max(0, d.age - .5) * 13, d.s * Math.min(1, .55 + d.age * 7), d.a); }
 for (const p of bits) if (!p.far) one(front, p);
+shelf?.draw();
 };
 const still = () => { if (alive && W) paint(0); };
 const frame = ms => {
@@ -429,7 +442,7 @@ if (drift !== was && kind === 'snow') for (const c of capped) c.style.transform 
 const run = () => {
 cancelAnimationFrame(raf); raf = 0;
 if (!alive || !W) return;
-if (calmer.matches) { bits = []; splats = []; later = []; storm = 0; drift = 0; return still(); }
+if (calmer.matches) { bits = []; splats = []; later = []; storm = 0; drift = 0; for (const s of stood) s.calm(); return still(); }
 if (seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); }
 };
 const fit = () => {
@@ -442,14 +455,351 @@ measure();
 if (wider) { scatter(); cap(); }
 run();
 };
+let shelf = null, stood = [];
+const drawn = {
+snowman(g, q, p) {
+arm(g, 10.03, 34.57, 158); arm(g, 33.97, 34.57, 22 + 48 * Math.max(Math.sin(q * Math.PI), p.wave));
+part(g, 'snowman' + red, 0, 0, 44, 58);
+const shut = Math.max(0, ...[.2, .55].map(a => 1 - Math.abs(q - a) / .08)), k = Math.max(.12, 1 - shut);
+for (const x of [18.12, 25.23]) {
+const c = g.createRadialGradient(x - .49, 18.25 - .49 * k, 0, x - .49, 18.25 - .49 * k, 1.82);
+c.addColorStop(0, '#616161'); c.addColorStop(1, '#141414');
+g.fillStyle = c; g.beginPath(); g.ellipse(x, 18.25, 1.4, 1.4 * k, 0, 0, TAU); g.fill();
+if (k > .4) { g.fillStyle = '#ffffffb3'; g.beginPath(); g.ellipse(x - .42, 18.25 - .52 * k, .35, .32 * k, 0, 0, TAU); g.fill(); }
+}
+if (!p.bare) part(g, 'hat' + red, -8, -8, 60, 40);
+},
+tangerines(g, q) { part(g, 'tangerines', 0, 3, 34, 23, 25); part(g, 'tangerines', 0, -1.98 - hops(q) * 9.1, 34, 25); },
+gift(g, q) { part(g, 'gift', 0, 5, 30, 27, 27); part(g, 'gift', 0, -4.72 - hops(q) * 5.76, 30, 27); },
+clock(g, q) { g.translate(20, 0); g.rotate(22 * Math.PI / 180 * Math.sin(q * Math.PI * 5) * (1 - q) ** 2); part(g, 'clock', -20, 0, 40, 40); },
+candle(g, q) {
+const bend = Math.sin(q * Math.PI * 3) * (1 - q);
+part(g, 'candle', 0, 0, 30, 52);
+g.translate(15, 19.76); g.rotate(bend * 28 * Math.PI / 180); flame(g, 0, -1.04, 1, 10.4, Math.abs(bend) * .3);
+},
+menorah(g, q, p) {
+const flare = Math.max(Math.sin(q * Math.PI) * .8, p.glow), many = found.night ?? 8;
+part(g, 'menorah', 0, 0, 96, 64);
+for (let i = 8 - many; i < 8; i++) {
+const x = 48 + (i - 3.5) * 9.6 + (i < 4 ? -4.8 : 4.8), c = g.createLinearGradient(x - 2.2, 0, x + 2.2, 0);
+for (const [o, v] of [[0, '#98a7d1'], [.35, '#f2f2ff'], [.55, '#f2f2ff'], [1, '#98a7d1']]) c.addColorStop(o, v);
+g.fillStyle = c; g.fillRect(x - 2.2, 14.08, 4.4, 12.8); flame(g, x, 14.08, i, 7.68, flare);
+}
+flame(g, 48, 6.4, 9, 7.68, flare);
+},
+fanous(g, q, p) {
+const flare = Math.max(Math.sin(q * Math.PI), p.glow), lit = .06 + .05 * Math.sin(t * 2.3) + .04 * Math.sin(t * 5.1) + .22 * flare;
+part(g, 'fanous', -12, -12, 108, 74);
+g.globalCompositeOperation = 'lighter'; g.save(); g.beginPath(); g.rect(40, -12, 60, 74); g.clip(); g.globalAlpha = Math.max(0, lit); part(g, 'fanous', -12, -12, 108, 74); g.restore();
+g.globalCompositeOperation = 'source-over'; g.globalAlpha = flare; g.fillStyle = night ? '#ffd98a' : '#f0b53a';
+if (flare > 0) for (let i = 0; i < 9; i++) {
+const a = i * TAU / 9 + .35, r = 22 + 13 * flare + i % 3 * 5, x = 56 + Math.cos(a) * r, y = 29 + Math.sin(a) * r * .8, s = 3 + i % 2 * 1.5;
+g.beginPath();
+for (let k = 0; k < 8; k++) { const b = k * TAU / 8, l = k % 2 ? s * .28 : s; g.lineTo(x + Math.sin(b) * l, y - Math.cos(b) * l); }
+g.fill();
+}
+g.globalAlpha = 1;
+},
+sign(g, q, p, n) {
+const bump = Math.sin(q * Math.PI);
+g.translate(22, 22); g.scale(1 + .14 * bump, 1 + .14 * bump);
+if (bump > 0) { g.shadowColor = `rgba(255,255,255,${.8 * bump})`; g.shadowBlur = 24 * bump; }
+part(g, n, -22, -22, 44, 44); g.shadowColor = 'transparent';
+if (bump > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .4 * bump; part(g, n, -22, -22, 44, 44); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
+},
+};
+const red = pkg === 'christmas' ? '_red' : '', hops = q => Math.abs(Math.sin(q * TAU)) * (1 - q);
+const arm = (g, x, y, deg) => {
+const a = -deg * Math.PI / 180, l = 14.96, f = a + (Math.cos(a) > 0 ? -.7 : .7), fx = x + Math.cos(a) * l * .62, fy = y + Math.sin(a) * l * .62;
+g.lineCap = g.lineJoin = 'round';
+for (const [c, w, dx, dy] of [['#664224', 1.7, 0, 0], ['#9e7347b3', .6, -.3, -.4]]) {
+g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x + dx, y + dy); g.lineTo(x + Math.cos(a) * l + dx, y + Math.sin(a) * l + dy);
+g.moveTo(fx + dx, fy + dy); g.lineTo(fx + Math.cos(f) * l * .3 + dx, fy + Math.sin(f) * l * .3 + dy); g.stroke();
+}
+};
+const part = (g, n, x, y, w, h, sy = 0) => { const i = art('stand_' + n); if (i.naturalWidth) g.drawImage(i, 0, sy * 7, w * 7, h * 7, x, y, w, h); };
+const flame = (g, x, y, k, s, flare) => {
+const h = s * (.96 + .08 * (.5 + .5 * Math.sin(t * TAU / 1.2 + k * 1.9))) * (1 + flare * .4), r = s * (1.6 + flare), c = g.createLinearGradient(0, y - h, 0, y);
+glow(g, x, y - h / 2, r, r, '255,204,102', .45);
+c.addColorStop(0, '#fff2b3'); c.addColorStop(1, '#ff9e33'); g.fillStyle = c;
+g.beginPath(); g.moveTo(x, y - h); g.quadraticCurveTo(x + s * .45, y - h * .25, x, y); g.quadraticCurveTo(x - s * .45, y - h * .25, x, y - h); g.fill();
+};
+const glow = (g, x, y, a, b, color, o, mid) => {
+if (a <= 0 || b <= 0 || o <= 0) return;
+const c = g.createRadialGradient(0, 0, 0, 0, 0, a);
+c.addColorStop(0, `rgba(${color},${o})`); if (mid) c.addColorStop(.5, `rgba(${color},${mid})`); c.addColorStop(1, `rgba(${color},0)`);
+g.save(); g.translate(x, y); g.scale(1, b / a); g.fillStyle = c; g.beginPath(); g.arc(0, 0, a, 0, TAU); g.fill(); g.restore();
+};
+const thing = name => {
+const [w, h, tall, bw, bh, foot, peek, free] = STAND[name], wide = tall * bw * w / (bh * h), flat = wide / tall > .85, sharp = flat ? .55 : 1.1, z = SIZES[kind];
+const how = name === 'menorah' || name === 'fanous' ? 'orbit' : { snow: 'snow', light: 'orbit', spark: 'orbit', star: 'orbit', heart: 'stick', bat: 'stick' }[kind] ?? 'heap';
+const frac = (i, k) => { const v = Math.sin(i * k + k) * 43758.5453; return v - Math.floor(v); };
+const pile = how !== 'heap' ? [] : Array.from({ length: 340 }, (_, i) => {
+const x = frac(i, 12.9) * 2 - 1;
+return { x, y: frac(i, 7.3) ** .85 * (1 - x * x) ** sharp, a: frac(i, 3.1) * TAU, s: z[0] + (z[1] - z[0]) * frac(i, 5.7), face: .35 + .65 * frac(i, 9.1), i };
+}).sort((a, b) => a.y - b.y);
+const live = ['menorah', 'candle', 'fanous'].includes(name), last = { menorah: 1.1, snowman: 1.2, candle: 1.2, fanous: 1.6, tangerines: .8, gift: .8 }[name] ?? .9;
+let row, hit, want, hatV, s, foots = { x: 0, y: 0 }, u = 1, answered = -9;
+const fresh = () => { row = want = hatV = 0; hit = -9; s = { since: 0, phase: 'idle', heap: 0, shake: 0, cap: 0, hat: 0, swarm: [] }; };
+fresh();
+const me = { name, w, h, foot, x: 0 };
+const at = (x, y) => [foots.x + x * u, foots.y + y * u];
+const piece = () => {
+const p = small({ s: rnd(...z), flip: 0, life: 1e9 });
+return kind === 'clover' && Math.random() < .33 ? Object.assign(p, { look: 'coin', art: 'medic_coin' }) : p;
+};
+const little = (x, y) => puff(x, y, { s: rnd(50, 95) * .6 * Math.max(.6, u * 2), vx: rnd(-24, 24), vy: rnd(-27, 9) });
+const join = (x, y, p) => {
+const a = rnd(0, TAU), q = Math.sqrt(rnd(.02, 1));
+Object.assign(p, { a: kind === 'bat' ? 0 : rnd(-.5, .5), vx: 0, va: 0, at: null });
+s.swarm.push({ p, x, y, a, r: rnd(.75, 1.25), turn: rnd(1.6, 3) * (s.swarm.length % 2 ? 1 : -1), tx: Math.cos(a) * q * wide * .62, ty: -tall * .5 + Math.sin(a) * q * tall * .5 });
+};
+const bury = () => {
+s.phase = 'buried'; s.since = 0;
+if (how === 'snow' || how === 'heap') {
+for (let i = 0; i < 64; i++) after(rnd(0, .6), () => {
+const p = piece();
+bits.push(Object.assign(p, { s: p.s * u, x: foots.x + rnd(-.7, .7) * wide * u, y: Math.max(-15, foots.y - rnd(190, 260) * Math.max(1, u)), vx: rnd(-12, 12), vy: rnd(150, 300), g: 560, drag: .4, sway: 0, life: 3, at: me, rain: 1 }));
+});
+if (how === 'snow') for (let i = 0; i < 6; i++) after(.25 + i * .06, () => little(...at(rnd(-.5, .5) * wide, -tall * rnd(.1, .8))));
+} else for (let i = 0; i < (kind === 'bat' ? 30 : 52); i++) after(rnd(0, .8), () => {
+const a = rnd(0, TAU);
+if (s.phase === 'buried') join(Math.cos(a) * 170, theme.up ? 60 : -60 + Math.sin(a) * 130, piece());
+});
+};
+const away = () => {
+s.phase = 'out'; s.since = 0; s.cap = 0; hatV = -330;
+const [mx, my] = at(0, -tall * .5), v = 1.4 * u, light = kind === 'bat' || theme.up;
+for (const { p, x, y } of s.swarm) {
+const [px, py] = at(x, y), a = Math.atan2(py - my, px - mx), f = rnd(150, 330) * v;
+bits.push(Object.assign(p, { x: px, y: py, s: p.s * u, vx: Math.cos(a) * f, vy: Math.sin(a) * f - 60 * v, g: light ? -60 : 90, drag: .8, life: rnd(1.3, 2.2), age: 0, va: kind === 'bat' ? 0 : rnd(-3, 3) }));
+}
+s.swarm = [];
+if ((how !== 'snow' && how !== 'heap') || (free === 'melt' && how === 'snow')) return;
+const [x, y] = at(0, -tall * .55), n = how === 'snow' ? 44 : 70;
+for (let i = 0; i < n; i++) {
+const a = -Math.PI * (i + Math.random()) / n, f = 330 * v * rnd(.35, 1.1), p = piece();
+bits.push(Object.assign(p, { s: p.s * u * 1.15, x, y, vx: Math.cos(a) * f, vy: Math.sin(a) * f, g: 300, drag: 1.1, life: rnd(1.1, 1.9) }));
+}
+if (how === 'snow') for (let i = 0; i < 3; i++) little(mx, my);
+if (kind === 'clover') for (let i = 0; i < 16; i++) bits.push({ look: 'coin', art: 'medic_coin', x: mx, y: my, vx: rnd(-120, 120), vy: rnd(-400, -220), g: 700, drag: .2, a: 0, va: 0, s: rnd(12, 18) * 2 * u, life: 2.2, age: 0, ph: rnd(0, TAU) });
+};
+const pose = () => {
+const p = { x: 0, y: 0, a: 0, sx: 1, sy: 1, glow: 0, wave: 0, bare: 0 }, e = s.since, q = Math.max(0, 1 - e / 2.4), hop = v => Math.max(0, Math.sin(Math.min(Math.PI, e * v)));
+if (me.idle()) return p;
+p.x = Math.sin(t * 46) * s.shake * 2.2; p.bare = free === 'hat';
+if (s.phase === 'buried') {
+if (free === 'melt' || how === 'orbit' || free === 'flash') p.glow = Math.min(.75, e * .3);
+if (free === 'beat' && e > 1.4) p.sx = p.sy = 1 + .08 * Math.max(0, Math.sin(e * 9));
+} else if (s.phase === 'out') {
+({
+hat() { p.wave = e > .8 ? Math.abs(Math.sin((e - .8) * 5)) * Math.min(1, q * 3) : 0; },
+hop() { p.y = -(hop(5) * 46 + (e > .75 ? Math.abs(Math.sin((e - .75) * 7)) * 14 * q : 0)); p.sy = 1 + Math.sin(e * 14) * .09 * q; p.sx = 2 - p.sy; },
+swing() { p.y = -hop(5) * 24; p.a = Math.sin(e * 8) * .45 * q; },
+roll() { p.a = Math.sin(e * 7.5) * .5 * q * q; },
+grow() { p.sx = p.sy = 1 + Math.sin(Math.min(1, e / .8) * Math.PI) * .32 - (e < .12 ? .25 * (1 - e / .12) : 0); },
+spin() { p.y = -hop(3.2) * 44; p.sx = e < 1.3 ? Math.cos(e / 1.3 * 4 * Math.PI) : 1; },
+beat() { p.sx = p.sy = 1 + .22 * Math.max(0, Math.sin(e * 9)) * q; },
+wave() { p.a = Math.sin(e * 6) * .07 * q; },
+melt() { p.glow = .7 * q + .2 * Math.min(1, q * 4); },
+})[free]?.();
+if (free === 'flash' || free === 'bats' || how === 'orbit') p.glow = Math.sin(Math.min(1, e / 1.8) * Math.PI);
+}
+return p;
+};
+const drift = g => {
+if (s.heap < .02) return;
+const top = tall * peek * s.heap, half = free === 'hat' ? wide * (.5 + .42 * s.heap) : wide * .4 + (20 + tall * .36 + (flat ? 26 : 0)) * s.heap;
+const p = [0, .1, .34, .55, .8, .93, 1, .95, .82, .6, .37, .13, 0].map((b, i) => [-half + half * i / 6, -top * b + Math.sin(i * 2.3) * top * .035]), c = g.createLinearGradient(-half * .5, -top, half * .6, 4);
+c.addColorStop(0, '#fff'); c.addColorStop(.5, '#eef4fd'); c.addColorStop(1, '#b9cdec');
+const hill = new Path2D();
+hill.moveTo(-half, 2); hill.lineTo(...p[0]);
+for (let i = 1; i < 12; i++) hill.quadraticCurveTo(...p[i], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2);
+hill.lineTo(half, 2); hill.closePath();
+g.save(); g.shadowColor = '#29457847'; g.shadowBlur = 12; g.fillStyle = c; g.fill(hill); g.shadowColor = 'transparent'; g.clip(hill);
+glow(g, half * .42, -top * .16, half * .4, top * .3, '120,155,210', .4);
+if (free === 'melt' && s.phase !== 'idle') glow(g, 0, -top, half * .95, top, '255,196,84', .85 * (s.phase === 'out' ? 1 : Math.min(1, s.since * .45)));
+for (let i = 0; i < 12; i++) {
+g.fillStyle = `rgba(130,160,205,${.5 * (.35 + .65 * Math.abs(Math.sin(t * 1.6 + i * 1.9)))})`;
+g.beginPath(); g.arc(Math.sin(i * 12.9) * half * .75, -top * (.1 + .7 * Math.abs(Math.sin(i * 7.7))), 1.2, 0, TAU); g.fill();
+}
+g.restore();
+};
+const mound = g => {
+if (s.heap < .02) return;
+const half = wide * .35 + (24 + tall * .28) * Math.min(1, s.heap * 1.25), top = tall * Math.max(.3, peek) * s.heap, n = Math.round(340 * Math.min(1, .25 + s.heap * .75)), lamp = name === 'sukkot' && s.phase === 'buried';
+const ground = { petal: pkg === 'easterWestern' ? '#9a86c9' : '#d97f9c', leaf: pkg === 'sukkot' ? '#6d8563' : '#a98a3c', mimosa: '#d8a818', clover: '#1d7a40', seed: '#8f1230' }[kind] ?? theme.colors?.[0] ?? '#e0b23c';
+g.globalAlpha = 1; g.fillStyle = '#0000002e'; g.beginPath(); g.ellipse(0, 0, half * 1.02, 4, 0, 0, TAU); g.fill();
+g.fillStyle = mix(ground, -.2); g.beginPath(); g.moveTo(-half, 1);
+for (let i = 0; i <= 30; i++) { const x = i / 15 - 1; g.lineTo(x * half, -top * .9 * Math.max(0, 1 - x * x) ** sharp); }
+g.lineTo(half, 1); g.fill();
+if (lamp) glow(g, 0, -top * .45, half * .7, top * .5, '255,214,89', Math.min(.95, s.since * .5));
+for (const q of pile) {
+if (q.i >= n || (lamp && q.i % 5 < 2)) continue;
+const coin = kind === 'clover' && q.i % 3 === 2;
+one(g, { look: kind === 'confetti' ? 'confetti' : coin ? 'coin' : '', c: theme.colors?.[q.i % theme.colors.length], art: coin ? 'medic_coin' : theme.art?.[q.i % theme.art.length], face: q.face, x: q.x * half * .97, y: -q.y * top - 2, a: q.a, s: q.s, life: 9, age: 0 });
+}
+g.globalAlpha = 1;
+};
+const over = g => {
+const deep = how === 'snow' && s.heap > .8, k = 110 / 58, tilt = (s.hat < 0 ? Math.sin(s.since * 8.6) * .7 : 0) + s.shake * Math.sin(t * 46) * .1;
+g.save(); g.scale(k, k); g.translate(-22, -58);
+if (deep) {
+const c = g.createLinearGradient(0, 19.2, 0, 22.7);
+c.addColorStop(0, '#ffa84d'); c.addColorStop(1, '#e06614'); g.fillStyle = c;
+g.beginPath(); g.moveTo(21.78, 19.23); g.quadraticCurveTo(27.17, 20.41, 32.02, 22.24); g.quadraticCurveTo(26.63, 23.1, 21.78, 22.67); g.fill();
+arm(g, 37.84, 26.1, 54 + Math.sin(t * 9) * 7);
+}
+g.translate(22, 12 + s.hat / k); g.rotate(tilt); part(g, 'hat' + red, -30, -20, 60, 40);
+if (how === 'snow' && s.cap > 0) {
+const c = s.cap * 10.78, b = g.createLinearGradient(0, -10.78 - c * .5, 0, -9.7);
+b.addColorStop(0, '#fff'); b.addColorStop(1, '#d6e3f7'); g.fillStyle = b;
+g.rotate(-8 * Math.PI / 180); g.beginPath(); g.moveTo(-6.17, -10.13); g.bezierCurveTo(-6.52, -10.78 - c * .55, 5.93, -10.78 - c * .62, 6.28, -10.24); g.quadraticCurveTo(0, -8.84, -6.17, -10.13); g.fill();
+}
+g.restore();
+};
+const face = g => {
+const o = s.phase === 'buried' ? Math.min(1, Math.max(0, (s.since - 1) / .7)) * (.8 + .2 * Math.sin(t * 17)) : s.phase === 'out' ? Math.max(0, 1 - s.since / 2.4) : 0, w = wide * .8, y = -tall * .36;
+if (!o) return;
+g.save(); g.globalAlpha = o; g.fillStyle = '#ffd94a'; g.shadowColor = '#ff991f'; g.shadowBlur = 24; g.beginPath();
+for (const d of [-1, 1]) { g.moveTo(d * w * .1, y - 6); g.lineTo(d * w * .33, y - 22); g.lineTo(d * w * .33, y - 4); g.closePath(); }
+g.moveTo(-w * .36, y + 5); g.quadraticCurveTo(0, y + 34, w * .36, y + 5);
+for (let i = 5; i >= -5; i--) g.lineTo(i * w * .065, y + (i % 2 ? 6 : 14) + 4 * (1 - Math.abs(i) / 5));
+g.closePath(); g.fill(); g.restore();
+};
+const crowd = (g, all) => { for (const q of all) { const { p } = q, a = p.a; p.x = q.x; p.y = q.y; p.a += Math.sin(t * 3 + p.ph) * .12; one(g, p); p.a = a; } g.globalAlpha = 1; };
+return Object.assign(me, {
+calm: fresh,
+idle: () => s.phase === 'idle' && !s.swarm.length && s.heap < .01 && !s.cap && t - hit > 1.6,
+still: () => me.idle() && !live && t - answered > last + .1,
+top: () => foots.y - (tall * s.heap * .7 + 4) * u,
+look(x, y, k) { foots = { x, y }; u = bh * h * k / tall; me.k = k; },
+takes(x, y) {
+const l = Math.max(44, w * me.k + 8) / 2, m = Math.max(44, h * me.k + 8) / 2;
+return Math.abs(x - foots.x) <= l && Math.abs(y - foots.y + (foot - .5) * h * me.k) <= m;
+},
+tap(x, y) {
+if (t - answered > last && s.phase === 'idle') answered = t;
+row = t - hit < 1.4 ? row + 1 : 1; hit = t;
+const [tx, ty] = at(Math.max(-wide * .4, Math.min(wide * .4, (x - foots.x) / u)), Math.max(-tall + 8, Math.min(-10, (y - foots.y) / u)));
+if (how === 'snow') { const sx = tx < W / 2 ? W + 50 : -50; bits.push({ look: 'thrown', art: 'tap_snowball', x: sx, y: H + 30, sx, sy: H + 30, tx, ty, s: 80, big: 120 * u, age: 0, life: .36, a: 0, at: me, counts: 1 }); }
+else {
+const side = Math.random() < .5 ? -20 : W + 20;
+for (let i = 0; i < 9; i++) after(i * .011, () => {
+const p = piece(), sx = side + rnd(-14, 14), sy = Math.min(H + 30, foots.y + rnd(40, 220));
+bits.push(Object.assign(p, { s: p.s * u, va: rnd(-6, 6), x: sx, y: sy, sx, sy, tx: tx + rnd(-24, 24) * u, ty: ty + rnd(-20, 20) * u, life: .36, at: me, counts: !i }));
+});
+}
+if (row >= 6 && s.phase === 'idle') { row = 0; after(.36, () => { if (s.phase === 'idle') bury(); }); }
+},
+landed(p) {
+if (p.counts) { s.shake = 1; if (s.phase === 'idle') { want = Math.min(.4, want + .07); s.cap = Math.min(1, s.cap + .2); } }
+if (how === 'snow') { burst(p.tx, p.ty, 14, 170 * Math.max(1, u), () => ({ art: 'tap_crumb', s: rnd(3, 8) * Math.max(1, u * 1.4), g: 330, drag: 1.1, life: 1.3 })); return little(p.tx, p.ty); }
+const q = { ...p, at: null, counts: 0, dead: 0, age: 0 };
+if (how !== 'heap' && s.swarm.length < 30 && s.phase === 'idle' && Math.random() < .6) return join((p.tx - foots.x) / u, (p.ty - foots.y) / u, Object.assign(q, { s: q.s / u, life: 1e9 }));
+bits.push(Object.assign(q, { x: p.tx, y: p.ty, vx: rnd(-60, 60), vy: rnd(-130, -30), g: theme.up ? -60 : 260, drag: 1, va: rnd(-4, 4), life: rnd(.8, 1.4) }));
+},
+step(dt) {
+s.since += dt; s.shake = Math.max(0, s.shake - dt * 3);
+const ease = v => 1 - Math.exp(-dt * v), close = s.phase === 'buried';
+for (const p of s.swarm) {
+let { tx, ty } = p;
+if (how === 'orbit') { p.a += p.turn * (close ? 1.9 : 1) * dt; const q = p.r * (close ? .62 : 1); tx = Math.cos(p.a) * wide * q; ty = -tall * .5 + Math.sin(p.a) * tall * .62 * q; }
+p.x += (tx - p.x) * ease(7); p.y += (ty - p.y) * ease(7);
+}
+if (close) {
+if (s.since > .2) s.heap += (1 - s.heap) * ease(6);
+if (s.since > 2.3 && free !== 'melt') s.shake = Math.max(s.shake, .5 + (s.since - 2.3) * .6);
+if (s.since > 3.2) away();
+} else if (s.phase === 'out') {
+const slow = free === 'melt';
+want = 0; s.heap += ((slow ? 0 : .22) - s.heap) * ease(slow ? 1.5 : 11);
+hatV += 900 * dt; s.hat += hatV * dt;
+if (s.hat > 0) s.hat = hatV = 0;
+if (s.since > 2.8) { s.phase = 'idle'; row = 0; }
+} else {
+if (t - hit > 1.4) {
+want = Math.max(0, want - dt / 7); s.cap = Math.max(0, s.cap - dt / 6);
+if (s.swarm.length && Math.random() < dt * 9) {
+const { p, x, y } = s.swarm.shift(), [px, py] = at(x, y), b = kind === 'bat';
+bits.push(Object.assign(p, { x: px, y: py, s: p.s * u, vx: rnd(-40, 40), vy: b ? -90 : -20, g: b || theme.up ? -60 : 90, drag: .6, life: 1.4, age: 0 }));
+}
+}
+s.heap += (want - s.heap) * ease(want > 0 ? 9 : 1.6);
+}
+},
+draw(g) {
+if (![name === 'snowman' ? name + red : name, ...(name === 'snowman' ? ['hat' + red] : [])].map(n => art('stand_' + n)).every(i => i.naturalWidth)) return;
+const p = pose(), q = Math.min(1, (t - answered) / last), k = bh * h / tall, units = f => { g.save(); g.scale(k, k); f(); g.restore(); }, on = !me.idle();
+if (on) units(() => {
+if (p.glow > 0) glow(g, 0, -tall * .55, tall * 1.3, tall * 1.3, '255,204,89', .75 * p.glow, .25 * p.glow);
+if (how === 'orbit') crowd(g, s.swarm.filter(e => Math.sin(e.a) < 0));
+});
+g.save(); g.translate(p.x * k, p.y * k); g.rotate(p.a); g.scale(p.sx, p.sy); g.translate(-w / 2, -foot * h);
+(drawn[name] ?? drawn.sign)(g, q, p, name); g.restore();
+if (on) units(() => {
+g.save(); g.translate(p.x, 1); if (how === 'snow') drift(g); if (how === 'heap') mound(g); g.restore();
+if (p.bare) { g.save(); g.translate(p.x, 0); over(g); g.restore(); }
+crowd(g, how === 'orbit' ? s.swarm.filter(e => Math.sin(e.a) >= 0) : s.swarm);
+if (free === 'bats') face(g);
+});
+},
+});
+};
+const stand = () => {
+const el = typeof standing === 'string' ? hero.querySelector(standing) : standing;
+if (!el || layer) return null;
+const names = theme === THEMES.noWinter ? ['clock'] : { newYear: lang.startsWith('ru') || ['RU', 'IL'].includes(place) ? ['tangerines', 'snowman'] : ['snowman'], christmas: ['gift', 'snowman'], christmasOrthodox: ['candle'], oldNewYear: ['snowman'], hanukkah: ['menorah'], eid: ['fanous'] }[pkg] ?? [pkg];
+const c = document.createElement('canvas'), g = c.getContext('2d'), gap = names.length > 1 ? (pkg === 'christmas' ? 4 : 2) : 0;
+let tall = 0, k = 1, wide = 0, left = 0, up = 0, dpr = 1;
+el.toggleAttribute('data-festive-standing', true); undo.push(() => el.removeAttribute('data-festive-standing'));
+if (getComputedStyle(el).position === 'static') dress(el, { position: 'relative' });
+dress(el, { width: '', flex: 'none', pointerEvents: 'none' });
+c.setAttribute('aria-hidden', 'true'); el.append(c);
+stood = names.map(thing);
+sizes.observe(el);
+return {
+fit() {
+const h = el.clientHeight;
+if (!h || h === tall) return;
+tall = h; k = h / Math.max(58, ...stood.map(s => s.h * s.foot)); wide = gap * k; dpr = Math.min(3, Math.max(2, devicePixelRatio || 1));
+for (const s of stood) wide += s.w * k;
+let x = 0;
+for (const s of stood) { s.x = x + s.w * k / 2; x += (s.w + gap) * k; }
+el.style.width = wide + 'px';
+left = up = Math.round(h * 1.3);
+const w = wide + left * 2, full = up + h + Math.round(h * .3);
+c.width = w * dpr; c.height = full * dpr;
+c.style.cssText = `position:absolute;left:${-left}px;top:${-up}px;width:${w}px;height:${full}px;max-width:none;pointer-events:none`;
+stale = true; if (calmer.matches) still();
+},
+look() {
+const o = hero.getBoundingClientRect(), r = el.getBoundingClientRect(), z = r.width / wide || 1;
+for (const s of stood) s.look(r.left - o.left + s.x * z, r.bottom - o.top, k * z);
+},
+draw() {
+if (!tall || (!stale && stood.every(s => s.still()))) return;
+stale = false; this.look();
+g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high';
+for (const s of stood) { g.setTransform(dpr * k, 0, 0, dpr * k, (left + s.x) * dpr, (up + tall) * dpr); g.globalAlpha = 1; s.draw(g); }
+},
+remove() { c.remove(); },
+};
+};
+const touch = (x, y, how) => {
+if (!alive || calmer.matches) return;
+shelf?.look();
+const s = !how && stood.find(s => s.takes(x, y));
+s ? s.tap(x, y) : tap(x, y, how);
+};
 let from = null;
 const down = e => { from = e.isPrimary && !e.button ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null; };
 const up = e => {
 if (!from || Math.hypot(e.clientX - from.x, e.clientY - from.y) > 10 || e.timeStamp - from.t > 500) return;
 const r = hero.getBoundingClientRect();
-tap(e.clientX - r.left, e.clientY - r.top);
+touch(e.clientX - r.left, e.clientY - r.top);
 };
-const sizes = new ResizeObserver(fit), sight = new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); });
+const sizes = new ResizeObserver(() => { fit(); shelf?.fit(); }), sight = new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); });
 const show = () => {
 if (alive) return;
 alive = true;
@@ -458,7 +808,7 @@ dress(hero, { isolation: 'isolate', touchAction: 'manipulation' });
 back = sheet(-1); front = sheet(over ? 3 : -1, layer?.pane); W = H = 0;
 if (!layer) { hero.addEventListener('pointerdown', down, { passive: true }); hero.addEventListener('pointerup', up, { passive: true }); }
 document.addEventListener('visibilitychange', run); calmer.addEventListener('change', run);
-sizes.observe(hero); sight.observe(hero); fit();
+sizes.observe(hero); sight.observe(hero); shelf = standing ? stand() : null; shelf?.fit(); fit();
 document.fonts?.ready.then(() => { if (alive) { measure(); if (calmer.matches) still(); } });
 if (!calmer.matches) (globalThis.requestIdleCallback ?? setTimeout)(() => {
 if (alive) for (const n of [...(theme.art ?? []), ...(theme.more ?? []), theme.opens, ...(kind === 'snow' ? ['tap_puff', 'tap_snowball', 'tap_splat'] : [])]) if (n) art(n);
@@ -471,6 +821,7 @@ sizes.disconnect(); sight.disconnect();
 hero.removeEventListener('pointerdown', down); hero.removeEventListener('pointerup', up);
 document.removeEventListener('visibilitychange', run); calmer.removeEventListener('change', run);
 for (const c of [back.canvas, front.canvas, ...capped]) c.remove();
+shelf?.remove(); shelf = null; stood = [];
 for (const f of undo.reverse()) f();
 capped = []; undo = []; bits = []; splats = []; later = []; drifting = []; storm = 0; row = 0; drift = 0;
 };
@@ -533,9 +884,9 @@ greeting: (found.suffix && text(titles['title' + found.suffix] ?? {}, lang)) || 
 get on() { return on; },
 set(v) { on = !!v; kept(on ? '1' : '0'); on ? show() : hide(); rest?.set(on); },
 toggle() { this.set(!on); return on; },
-tap: bare ? (...a) => rest?.tap(...a) : tap,
+tap: bare ? (...a) => rest?.tap(...a) : touch,
 stop() { hide(); rest?.stop(); rest = null; },
 };
 }
-return { version: '0.1.129', start, resolve, country, answers: ANSWERS };
+return { version: '0.1.130', start, resolve, country, answers: ANSWERS };
 })();

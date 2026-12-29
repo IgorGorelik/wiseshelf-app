@@ -82,6 +82,8 @@ button { font: inherit; color: inherit; }
 .facts { font-size: .95rem; color: #A3ACC2; max-width: 24em; }
 .books { display: flex; align-items: flex-end; gap: 5px; align-self: end; margin: 0; padding: 0; list-style: none; }
 .books li { flex: 1 1 0; max-width: 92px; }
+/* The holiday's thing at the end of the row; not there on an ordinary day. */
+.books .guest { flex: none; max-width: none; height: 124px; margin-inline-start: 14px; } .guest:not([data-festive-standing]) { display: none; }
 .spine { --h: 250px; display: flex; align-items: center; justify-content: center; height: calc(var(--h) * var(--k, .9)); border-radius: 5px 5px 2px 2px; background: linear-gradient(90deg, #0004, #fff2 16%, transparent 34% 74%, #0005), var(--c); color: var(--gold); text-decoration: none; position: relative; transition: translate .35s cubic-bezier(.2, 1.4, .4, 1); box-shadow: 0 0 0 .5px #0003; }
 .spine::before, .spine::after { content: ""; position: absolute; inset-inline: 14%; height: 9px; border-block: 2px solid currentColor; }
 .spine::before { top: 16px; } .spine::after { bottom: 16px; }
@@ -232,6 +234,9 @@ mark { background: #F4D67A; color: #1A2338; }
   .pitch { grid-column: 1 / 3; padding-bottom: 26px; } .pitch .lead { font-size: 1.12rem; margin-block: 14px 18px; }
   .trio { grid-row: 2; } .standing { border-width: 3px; border-radius: 16px; } .standing img { border-radius: 13px; }
   .tape { flex-wrap: wrap; gap: 10px; justify-content: space-between; } .wave { order: -1; flex: 1 0 100%; }
+  .books .guest { height: 54px; margin-inline-start: 0; }
+  /* With the holiday's thing in the row the phone beside it gives the spines a little room. */
+  .shelfhero:not(.flat) .wrap:has([data-festive-standing]) { grid-template-columns: minmax(0, 1fr) 90px; } .books:has([data-festive-standing]) .spine span { font-size: .92rem; }
   .books { gap: 3px; } .spine { --k: .8; } .spine span { font-size: 1rem; } .spine::before, .spine::after { inset-inline: 10%; }
   .screen { border-width: 4px; border-radius: 22px; } .screen img { border-radius: 18px; } .screens .screen + .screen { margin-top: 36px; }
   .qr { display: none; } .top .pill { padding-inline: 13px; } .logo { font-size: 1.15rem; } .ghost .word { display: none; }
