@@ -20,6 +20,9 @@
   }
   $$('#langs a').forEach(a => a.addEventListener('click', () => { keep('lang', a.lang); if (location.hash) a.hash = location.hash; }));
 
+  // The other apps: on Android the App Store is no use, the button opens the app's site.
+  if (/Android/i.test(navigator.userAgent)) $$('.apprail [data-site]').forEach(a => { a.href = a.dataset.site; });
+
   // The live page: swipe or tap to turn, slide along the edge for brightness.
   const page = $('.page');
   if (page) {
