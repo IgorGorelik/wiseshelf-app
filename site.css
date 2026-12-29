@@ -402,3 +402,4 @@ dialog.big { border: 0; padding: 0; background: none; max-width: 94vw; max-heigh
 .on-apple [data-for=droid], .on-droid [data-for=apple], html:not(.on-droid) :is(.top, .steps) [data-for=droid] { display: none !important; }
 .plain .wide { max-width: 40em; } #android .act { margin-block: 22px 34px; }
 .facts[data-for=droid] a { color: inherit; } #android .facts { color: var(--soft); }
+#android h3 { font-size: 1.35rem; margin: 1.8em 0 .5em; }
