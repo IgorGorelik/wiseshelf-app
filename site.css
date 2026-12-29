@@ -45,7 +45,7 @@ button { font: inherit; color: inherit; }
 [hidden]:not([hidden=until-found]) { display: none !important; }
 
 /* Header */
-.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--sheet) 82%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--line); view-transition-name: top; }
+.top { position: sticky; top: 0; z-index: 6; background: color-mix(in srgb, var(--sheet) 82%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--line); view-transition-name: top; }
 .home .top { background: #0F1629f2; color: var(--wall-ink); border-color: #ffffff14; }
 :is(.home .top, .shelfhero, .end) { --go: #E9C46A; --go-ink: #131A2C; }
 .top .wrap { display: flex; align-items: center; gap: 6px 18px; min-height: 64px; }
